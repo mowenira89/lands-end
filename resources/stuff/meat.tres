@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Stuff" load_steps=3 format=3 uid="uid://bmws1mlrenym4"]
+
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="1_agn6j"]
+[ext_resource type="Script" uid="uid://sv35y3uxi1d4" path="res://data/research.gd" id="1_teq7i"]
+
+[resource]
+script = ExtResource("1_agn6j")
+name = "Meat"
+qualities = Dictionary[int, float]({
+0: 2.0
+})
+vitamins = Array[int]([1, 5])
+value = 2.0
+metadata/_custom_type_script = "uid://1guolnr2part"

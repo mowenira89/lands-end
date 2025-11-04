@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Research" load_steps=3 format=3 uid="uid://b4pxg83e8w0b"]
+
+[ext_resource type="Script" uid="uid://cyp0jn8aqx8c3" path="res://data/events/effect.gd" id="1_lw5lw"]
+[ext_resource type="Script" uid="uid://sv35y3uxi1d4" path="res://data/research.gd" id="2_f3kpd"]
+
+[resource]
+script = ExtResource("2_f3kpd")
+name = "Leather Tanning"
+CLASS = 3
+unlocked_buildings = Array[String](["Tannery"])
+unlocked_recipes = Array[String](["camp_leather"])
+exp_to_unlock = 30.0
+difficulty = 60.0
+message = "Your followers have unlocked the secrets of tanning leather!"
+metadata/_custom_type_script = "uid://sv35y3uxi1d4"

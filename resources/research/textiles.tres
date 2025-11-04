@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Research" load_steps=3 format=3 uid="uid://dau4l5ujp17j0"]
+
+[ext_resource type="Script" uid="uid://cyp0jn8aqx8c3" path="res://data/events/effect.gd" id="1_o54ke"]
+[ext_resource type="Script" uid="uid://sv35y3uxi1d4" path="res://data/research.gd" id="2_pas7p"]
+
+[resource]
+script = ExtResource("2_pas7p")
+name = "Textile Production"
+CLASS = 3
+unlocked_buildings = Array[String](["Textile Workshop"])
+unlocked_recipes = Array[String](["camp_canvas", "camp_clothing_canvas", "camp_rope", "workshop_rope", "workshop_canvas"])
+exp_to_unlock = 20.0
+difficulty = 20.0
+message = "Your followers have figured out the secret to textile production."
+metadata/_custom_type_script = "uid://sv35y3uxi1d4"

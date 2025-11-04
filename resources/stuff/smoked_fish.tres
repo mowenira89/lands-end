@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Stuff" load_steps=2 format=3 uid="uid://c77o2xj227of1"]
+
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="1_3hi4a"]
+
+[resource]
+script = ExtResource("1_3hi4a")
+name = "Smoked Fish"
+qualities = Dictionary[int, float]({
+0: 2.0,
+5: 1.0
+})
+vitamins = Array[int]([5, 6])
+value = 4.0
+metadata/_custom_type_script = "uid://1guolnr2part"

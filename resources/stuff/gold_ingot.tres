@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Stuff" load_steps=3 format=3 uid="uid://ckv17kqtimtcl"]
+
+[ext_resource type="Script" uid="uid://sv35y3uxi1d4" path="res://data/research.gd" id="1_ix6dg"]
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="2_luky3"]
+
+[resource]
+script = ExtResource("2_luky3")
+name = "Gold Ingot"
+value = 25.0
+metadata/_custom_type_script = "uid://1guolnr2part"

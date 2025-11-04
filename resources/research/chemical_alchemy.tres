@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Research" load_steps=5 format=3 uid="uid://b24vfvpatfsyu"]
+
+[ext_resource type="Script" uid="uid://cyp0jn8aqx8c3" path="res://data/events/effect.gd" id="1_r8m8q"]
+[ext_resource type="Script" uid="uid://sv35y3uxi1d4" path="res://data/research.gd" id="2_thsm0"]
+[ext_resource type="Script" uid="uid://cydsc3td64w0o" path="res://data/building.gd" id="3_kbdci"]
+[ext_resource type="Script" uid="uid://bgsfrx2iewkdg" path="res://data/recipe.gd" id="4_l847i"]
+
+[resource]
+script = ExtResource("2_thsm0")
+name = "Chemical Alchemy"
+exp_to_unlock = 50.0
+difficulty = 5.0
+message = "Your monks have discovered the secrets of chemical alchemy!"
+metadata/_custom_type_script = "uid://sv35y3uxi1d4"

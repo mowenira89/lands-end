@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Research" load_steps=3 format=3 uid="uid://dt03tx446jge4"]
+
+[ext_resource type="Script" uid="uid://cyp0jn8aqx8c3" path="res://data/events/effect.gd" id="1_et20t"]
+[ext_resource type="Script" uid="uid://sv35y3uxi1d4" path="res://data/research.gd" id="2_xv432"]
+
+[resource]
+script = ExtResource("2_xv432")
+name = "Bakery"
+unlocked_buildings = Array[String](["Bakery"])
+exp_to_unlock = 20.0
+difficulty = 60.0
+message = "So much flour... perhaps a bakery?"
+metadata/_custom_type_script = "uid://sv35y3uxi1d4"

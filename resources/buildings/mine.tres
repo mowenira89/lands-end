@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="Building" load_steps=11 format=3 uid="uid://bm1wp1ntkyg17"]
+
+[ext_resource type="Script" uid="uid://cql7qljr6m0eh" path="res://data/species.gd" id="1_byf0i"]
+[ext_resource type="Script" uid="uid://dsmkj4ogocjsc" path="res://data/buff.gd" id="2_4jj72"]
+[ext_resource type="Script" uid="uid://ccm2i36mug8s5" path="res://data/condition.gd" id="3_15ced"]
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="4_7k4qx"]
+[ext_resource type="Resource" uid="uid://b0mawr070wm1f" path="res://resources/stuff/lumber.tres" id="5_qd6qq"]
+[ext_resource type="Script" uid="uid://c7267ldl7rrh7" path="res://data/district.gd" id="6_ufmu8"]
+[ext_resource type="Script" uid="uid://cydsc3td64w0o" path="res://data/building.gd" id="7_5fbqq"]
+[ext_resource type="Texture2D" uid="uid://dabcrsa2alq7e" path="res://images/buildings/mine.png" id="8_uig21"]
+[ext_resource type="Script" uid="uid://53v6nxik0p28" path="res://data/level_up_slate.gd" id="9_bn262"]
+[ext_resource type="Script" uid="uid://bgsfrx2iewkdg" path="res://data/recipe.gd" id="10_2qq1b"]
+
+[resource]
+script = ExtResource("7_5fbqq")
+image = ExtResource("8_uig21")
+name = "Mine"
+building_type = 7
+desc = "Dig resources out of the earth."
+construction_cost = Dictionary[ExtResource("4_7k4qx"), int]({
+ExtResource("5_qd6qq"): 25
+})
+construcion_staff = Dictionary[int, int]({
+3: 10
+})
+turns_to_build = 3
+metadata/_custom_type_script = "uid://cydsc3td64w0o"

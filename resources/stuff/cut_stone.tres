@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Stuff" load_steps=3 format=3 uid="uid://4dmfouv5lb7u"]
+
+[ext_resource type="Script" uid="uid://sv35y3uxi1d4" path="res://data/research.gd" id="1_nm431"]
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="2_2h544"]
+
+[resource]
+script = ExtResource("2_2h544")
+name = "Cut Stone"
+qualities = Dictionary[int, float]({
+2: 4.0
+})
+value = 5.0
+metadata/_custom_type_script = "uid://1guolnr2part"

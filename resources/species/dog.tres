@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="Species" load_steps=4 format=3 uid="uid://c4e2nqfi6uw5v"]
+
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="1_jcdp4"]
+[ext_resource type="Resource" uid="uid://bmws1mlrenym4" path="res://resources/stuff/meat.tres" id="2_ieliu"]
+[ext_resource type="Script" uid="uid://cql7qljr6m0eh" path="res://data/species.gd" id="3_txyv8"]
+
+[resource]
+script = ExtResource("3_txyv8")
+name = "Dog"
+kind = 1
+diet = 1
+habitat = Array[int]([0])
+kill_produce = Dictionary[ExtResource("1_jcdp4"), float]({
+ExtResource("2_ieliu"): 1.0
+})
+pop_factor = 500.0
+offense = 3.0
+defense = 2.0
+speed = 3.0
+domestic_difficulty = 15.0
+rarity = 35.0
+steed = true
+game = true
+metadata/_custom_type_script = "uid://cql7qljr6m0eh"

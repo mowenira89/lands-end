@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="Recipe" load_steps=5 format=3 uid="uid://dnd466gsjcfts"]
+
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="2_kyako"]
+[ext_resource type="Resource" uid="uid://cgwyrhyowlr4j" path="res://resources/stuff/training_weapons.tres" id="3_7wn5g"]
+[ext_resource type="Resource" uid="uid://ci7xc07dpcpek" path="res://resources/stuff/wood.tres" id="3_go1dj"]
+[ext_resource type="Script" uid="uid://bgsfrx2iewkdg" path="res://data/recipe.gd" id="4_oafu6"]
+
+[resource]
+script = ExtResource("4_oafu6")
+name = "Training Weapons"
+recipe_id = "camp_training_weapons"
+turns = 2
+input = Dictionary[ExtResource("2_kyako"), int]({
+ExtResource("3_go1dj"): 1
+})
+output = Dictionary[ExtResource("2_kyako"), int]({
+ExtResource("3_7wn5g"): 1
+})
+exp_to = Array[String](["Armory"])
+metadata/_custom_type_script = "uid://bgsfrx2iewkdg"

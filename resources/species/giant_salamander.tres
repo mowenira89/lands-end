@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="Species" load_steps=4 format=3 uid="uid://bmrltivcd273t"]
+
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="1_jahpg"]
+[ext_resource type="Resource" uid="uid://baifj48rq5vsb" path="res://resources/stuff/luxury_meat.tres" id="2_ldbby"]
+[ext_resource type="Script" uid="uid://cql7qljr6m0eh" path="res://data/species.gd" id="2_xe4ui"]
+
+[resource]
+script = ExtResource("2_xe4ui")
+name = "Giant Salamander"
+kind = 4
+habitat = Array[int]([2])
+kill_produce = Dictionary[ExtResource("1_jahpg"), float]({
+ExtResource("2_ldbby"): 2.0
+})
+pop_factor = 100.0
+offense = 1.0
+defense = 1.0
+speed = 3.0
+domestic_difficulty = 4.0
+rarity = 1.0
+game = true
+metadata/_custom_type_script = "uid://cql7qljr6m0eh"

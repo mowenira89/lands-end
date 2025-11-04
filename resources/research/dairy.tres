@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="Research" load_steps=8 format=3 uid="uid://cnyx3iitejvtp"]
+
+[ext_resource type="Script" uid="uid://cyp0jn8aqx8c3" path="res://data/events/effect.gd" id="1_08xy7"]
+[ext_resource type="Script" uid="uid://sv35y3uxi1d4" path="res://data/research.gd" id="2_v3ejq"]
+[ext_resource type="Resource" uid="uid://da1n5sy3c02ns" path="res://resources/research/farming.tres" id="3_l2ndf"]
+[ext_resource type="Script" uid="uid://cydsc3td64w0o" path="res://data/building.gd" id="4_acarr"]
+[ext_resource type="Resource" uid="uid://dsobv0dtpmuts" path="res://resources/buildings/dairy.tres" id="5_e4wmg"]
+[ext_resource type="Script" uid="uid://bgsfrx2iewkdg" path="res://data/recipe.gd" id="6_5krhc"]
+[ext_resource type="Resource" uid="uid://cdd4mgp0c187d" path="res://resources/recipes/dairy_cheese.tres" id="7_v3ejq"]
+
+[resource]
+script = ExtResource("2_v3ejq")
+name = "Dairy"
+CLASS = 3
+unlocked_buildings = Array[ExtResource("4_acarr")]([ExtResource("5_e4wmg")])
+unlocked_recipes = Array[ExtResource("6_5krhc")]([ExtResource("7_v3ejq")])
+exp_to_unlock = 10.0
+prereq = Array[ExtResource("2_v3ejq")]([ExtResource("3_l2ndf")])
+difficulty = 50.0
+message = "Your followers have unlocked the mysteries of milk. Dairy unlocked. "
+metadata/_custom_type_script = "uid://sv35y3uxi1d4"

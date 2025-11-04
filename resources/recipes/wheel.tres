@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="Recipe" load_steps=6 format=3 uid="uid://ihkvd3y3fige"]
+
+[ext_resource type="Script" uid="uid://sv35y3uxi1d4" path="res://data/research.gd" id="1_1iuh3"]
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="2_6mmin"]
+[ext_resource type="Resource" uid="uid://b0mawr070wm1f" path="res://resources/stuff/lumber.tres" id="3_jt8hl"]
+[ext_resource type="Resource" uid="uid://dbu3g3vodg2g4" path="res://resources/stuff/wheel.tres" id="4_o0kjc"]
+[ext_resource type="Script" uid="uid://bgsfrx2iewkdg" path="res://data/recipe.gd" id="5_p7rx2"]
+
+[resource]
+script = ExtResource("5_p7rx2")
+name = "Wheel"
+recipe_id = "workshop_wheel"
+input = Dictionary[ExtResource("2_6mmin"), int]({
+ExtResource("3_jt8hl"): 1
+})
+output = Dictionary[ExtResource("2_6mmin"), int]({
+ExtResource("4_o0kjc"): 1
+})
+metadata/_custom_type_script = "uid://bgsfrx2iewkdg"

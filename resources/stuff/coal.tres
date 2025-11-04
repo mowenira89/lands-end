@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Stuff" load_steps=2 format=3 uid="uid://dk2we4cetwq3d"]
+
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="1_5haeg"]
+
+[resource]
+script = ExtResource("1_5haeg")
+name = "Coal"
+qualities = Dictionary[int, float]({
+1: 3.0,
+7: 40.0
+})
+value = 4.0
+metadata/_custom_type_script = "uid://1guolnr2part"

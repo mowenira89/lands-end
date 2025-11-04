@@ -1,0 +1,62 @@
+[gd_resource type="Resource" script_class="Building" load_steps=33 format=3 uid="uid://bc57ea7xclfxk"]
+
+[ext_resource type="Script" uid="uid://dsmkj4ogocjsc" path="res://data/buff.gd" id="1_dprco"]
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="1_x6gcu"]
+[ext_resource type="Resource" uid="uid://ci7xc07dpcpek" path="res://resources/stuff/wood.tres" id="2_ry3ru"]
+[ext_resource type="Script" uid="uid://ccm2i36mug8s5" path="res://data/condition.gd" id="3_54p2d"]
+[ext_resource type="Resource" uid="uid://dys2rwmeebl6o" path="res://resources/stuff/canvas.tres" id="3_tl6vt"]
+[ext_resource type="Script" uid="uid://bgsfrx2iewkdg" path="res://data/recipe.gd" id="4_elae0"]
+[ext_resource type="Script" uid="uid://cydsc3td64w0o" path="res://data/building.gd" id="5_dprco"]
+[ext_resource type="Script" uid="uid://c7267ldl7rrh7" path="res://data/district.gd" id="5_plpt4"]
+[ext_resource type="Script" uid="uid://53v6nxik0p28" path="res://data/level_up_slate.gd" id="6_00lwt"]
+[ext_resource type="Texture2D" uid="uid://biuvv3crahy7v" path="res://images/buildings/camp.png" id="6_plpt4"]
+[ext_resource type="Script" uid="uid://cql7qljr6m0eh" path="res://data/species.gd" id="6_vgmcq"]
+[ext_resource type="Resource" uid="uid://d2f0kw330585f" path="res://resources/recipes/camp_gruel.tres" id="8_vgmcq"]
+[ext_resource type="Resource" uid="uid://ph015nopxrb" path="res://resources/recipes/camp_rope.tres" id="11_20r1p"]
+[ext_resource type="Resource" uid="uid://bc1ayw8vxmlhr" path="res://resources/recipes/camp_stew.tres" id="12_hxqo0"]
+[ext_resource type="Resource" uid="uid://clr5wctlj5xre" path="res://resources/buildings/tannery.tres" id="12_vgmcq"]
+[ext_resource type="Resource" uid="uid://du3pvgpafdvvm" path="res://resources/recipes/camp_hornware.tres" id="14_6umf1"]
+[ext_resource type="Resource" uid="uid://cld1e1yvqgf1g" path="res://resources/recipes/camp_leather.tres" id="15_18skh"]
+[ext_resource type="Resource" uid="uid://5f8f640wvf7c" path="res://resources/recipes/camp_smoked_meat.tres" id="16_fwpf8"]
+[ext_resource type="Resource" uid="uid://iqtwyuj31vht" path="res://resources/recipes/camp_clothing.tres" id="17_m60gj"]
+[ext_resource type="Resource" uid="uid://c32rqomxlhyyo" path="res://resources/recipes/camp_earthware.tres" id="18_aii2d"]
+[ext_resource type="Resource" uid="uid://drbqw3sd605em" path="res://resources/recipes/camp_lumber.tres" id="19_hxqo0"]
+[ext_resource type="Resource" uid="uid://d06awmcq5cc8q" path="res://resources/recipes/camp_canvas.tres" id="22_c3mwb"]
+[ext_resource type="Resource" uid="uid://d0dbjs41loy3q" path="res://resources/recipes/camp_stone_spear.tres" id="22_m60gj"]
+[ext_resource type="Resource" uid="uid://ddholxghoahcu" path="res://resources/recipes/camp_horn_carving.tres" id="23_68nrv"]
+[ext_resource type="Resource" uid="uid://dnx7wp6n0tn5" path="res://resources/buildings/hunting.tres" id="23_fwpf8"]
+[ext_resource type="Resource" uid="uid://b1vgkup3j8xl5" path="res://resources/recipes/camp_leather_clothing.tres" id="24_6gs4s"]
+[ext_resource type="Resource" uid="uid://bdm1uxuqoueel" path="res://resources/buildings/ranger_lodge.tres" id="24_m60gj"]
+[ext_resource type="Resource" uid="uid://cdl522w8ua6gr" path="res://resources/buildings/lumber_mill.tres" id="25_aii2d"]
+[ext_resource type="Resource" uid="uid://dgguhhcsws273" path="res://resources/recipes/camp_simple_clothing_canvas.tres" id="25_ubhfi"]
+[ext_resource type="Resource" uid="uid://bfwgwlmuuias1" path="res://resources/recipes/camp_bread.tres" id="26_68nrv"]
+[ext_resource type="Resource" uid="uid://dow1awmnrcjcc" path="res://resources/recipes/camp_ivory_carving.tres" id="27_ubhfi"]
+[ext_resource type="Resource" uid="uid://3p4xuajav8bu" path="res://resources/recipes/camp_stone_carving.tres" id="28_r15fx"]
+
+[resource]
+script = ExtResource("5_dprco")
+image = ExtResource("6_plpt4")
+name = "Camp"
+desc = "Hunt animals and gather plants."
+construction_cost = Dictionary[ExtResource("1_x6gcu"), int]({
+ExtResource("2_ry3ru"): 10,
+ExtResource("3_tl6vt"): 10
+})
+construcion_staff = Dictionary[int, int]({
+3: 10
+})
+turns_to_build = 1
+staff = Dictionary[int, int]({
+3: 10
+})
+recipes = Array[ExtResource("4_elae0")]([ExtResource("19_hxqo0"), ExtResource("8_vgmcq"), ExtResource("11_20r1p"), ExtResource("12_hxqo0"), ExtResource("14_6umf1"), ExtResource("15_18skh"), ExtResource("16_fwpf8"), ExtResource("17_m60gj"), ExtResource("18_aii2d"), ExtResource("22_m60gj"), ExtResource("22_c3mwb"), ExtResource("23_68nrv"), ExtResource("24_6gs4s"), ExtResource("25_ubhfi"), ExtResource("26_68nrv"), ExtResource("27_ubhfi"), ExtResource("23_68nrv"), ExtResource("28_r15fx")])
+production_slots = 2
+upgrade_slots = 2
+upgrade_buildings = Array[ExtResource("5_dprco")]([ExtResource("12_vgmcq"), ExtResource("23_fwpf8"), ExtResource("24_m60gj"), ExtResource("25_aii2d")])
+pop_cap = 50
+pop_type = 3
+hunt = true
+fish = true
+gather = true
+chop_wood = true
+metadata/_custom_type_script = "uid://cydsc3td64w0o"

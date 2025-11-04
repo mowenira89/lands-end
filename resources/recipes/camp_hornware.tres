@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="Recipe" load_steps=6 format=3 uid="uid://du3pvgpafdvvm"]
+
+[ext_resource type="Script" uid="uid://sv35y3uxi1d4" path="res://data/research.gd" id="1_cu57t"]
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="2_og2sp"]
+[ext_resource type="Resource" uid="uid://rk56y5f2253f" path="res://resources/stuff/horn.tres" id="3_ac036"]
+[ext_resource type="Resource" uid="uid://c4kjsld6m813n" path="res://resources/stuff/hornware.tres" id="4_vochq"]
+[ext_resource type="Script" uid="uid://bgsfrx2iewkdg" path="res://data/recipe.gd" id="5_g0ldk"]
+
+[resource]
+script = ExtResource("5_g0ldk")
+name = "Hornware"
+recipe_id = "camp_hornware"
+input = Dictionary[ExtResource("2_og2sp"), int]({
+ExtResource("3_ac036"): 1
+})
+output = Dictionary[ExtResource("2_og2sp"), int]({
+ExtResource("4_vochq"): 1
+})
+unlocked = true
+metadata/_custom_type_script = "uid://bgsfrx2iewkdg"

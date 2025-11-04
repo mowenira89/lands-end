@@ -1,0 +1,22 @@
+[gd_scene load_steps=5 format=3 uid="uid://dqoi5kma8u875"]
+
+[ext_resource type="Script" uid="uid://bd8mru6gts2gl" path="res://menus/obtain_button.gd" id="1_gmxxl"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gmxxl"]
+bg_color = Color(0.75686276, 0.14509805, 0.27450982, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k4hhk"]
+bg_color = Color(0.25490198, 0.49803922, 0.19607843, 1)
+
+[sub_resource type="Theme" id="Theme_k4hhk"]
+Button/styles/focus = null
+Button/styles/hover = null
+Button/styles/normal = SubResource("StyleBoxFlat_gmxxl")
+Button/styles/pressed = SubResource("StyleBoxFlat_k4hhk")
+
+[node name="ObtainButton" type="Button"]
+theme = SubResource("Theme_k4hhk")
+toggle_mode = true
+script = ExtResource("1_gmxxl")
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

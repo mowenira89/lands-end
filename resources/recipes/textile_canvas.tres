@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="Recipe" load_steps=6 format=3 uid="uid://c5bkuxbrs43v0"]
+
+[ext_resource type="Script" uid="uid://sv35y3uxi1d4" path="res://data/research.gd" id="1_m24ga"]
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="2_018mq"]
+[ext_resource type="Resource" uid="uid://bcpxofaciwmwc" path="res://resources/stuff/fiber.tres" id="3_k3xnv"]
+[ext_resource type="Resource" uid="uid://dys2rwmeebl6o" path="res://resources/stuff/canvas.tres" id="4_5qc2r"]
+[ext_resource type="Script" uid="uid://bgsfrx2iewkdg" path="res://data/recipe.gd" id="5_lv1mo"]
+
+[resource]
+script = ExtResource("5_lv1mo")
+name = "Canvas"
+recipe_id = "textile_canvas"
+input = Dictionary[ExtResource("2_018mq"), int]({
+ExtResource("3_k3xnv"): 1
+})
+output = Dictionary[ExtResource("2_018mq"), int]({
+ExtResource("4_5qc2r"): 3
+})
+metadata/_custom_type_script = "uid://bgsfrx2iewkdg"

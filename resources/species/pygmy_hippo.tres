@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="Species" load_steps=5 format=3 uid="uid://cohtqgc0t8b51"]
+
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="1_itjdk"]
+[ext_resource type="Resource" uid="uid://baifj48rq5vsb" path="res://resources/stuff/luxury_meat.tres" id="2_thl5p"]
+[ext_resource type="Script" uid="uid://cql7qljr6m0eh" path="res://data/species.gd" id="3_dqylj"]
+[ext_resource type="Resource" uid="uid://wi743x1twlm7" path="res://resources/stuff/pelt.tres" id="3_thl5p"]
+
+[resource]
+script = ExtResource("3_dqylj")
+name = "Pygmy Hippo"
+kind = 1
+habitat = Array[int]([2])
+kill_produce = Dictionary[ExtResource("1_itjdk"), float]({
+ExtResource("2_thl5p"): 2.0,
+ExtResource("3_thl5p"): 1.0
+})
+pop_factor = 100.0
+offense = 3.0
+defense = 3.0
+speed = 5.0
+domestic_difficulty = 99.0
+rarity = 1.0
+game = true
+metadata/_custom_type_script = "uid://cql7qljr6m0eh"

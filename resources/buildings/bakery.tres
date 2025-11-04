@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="Building" load_steps=15 format=3 uid="uid://1uu8v1qbv3sd"]
+
+[ext_resource type="Script" uid="uid://cql7qljr6m0eh" path="res://data/species.gd" id="1_dplmg"]
+[ext_resource type="Script" uid="uid://dsmkj4ogocjsc" path="res://data/buff.gd" id="2_y37y7"]
+[ext_resource type="Script" uid="uid://ccm2i36mug8s5" path="res://data/condition.gd" id="3_4mn0m"]
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="4_kkk2q"]
+[ext_resource type="Resource" uid="uid://b0mawr070wm1f" path="res://resources/stuff/lumber.tres" id="5_tbnac"]
+[ext_resource type="Resource" uid="uid://coum5qbnmk16o" path="res://resources/stuff/charcoal.tres" id="6_8f880"]
+[ext_resource type="Resource" uid="uid://c4wf5wjed8mso" path="res://resources/stuff/stone.tres" id="7_b5qrn"]
+[ext_resource type="Script" uid="uid://c7267ldl7rrh7" path="res://data/district.gd" id="8_2bh5x"]
+[ext_resource type="Script" uid="uid://cydsc3td64w0o" path="res://data/building.gd" id="9_11cus"]
+[ext_resource type="Script" uid="uid://53v6nxik0p28" path="res://data/level_up_slate.gd" id="10_afmda"]
+[ext_resource type="Script" uid="uid://bgsfrx2iewkdg" path="res://data/recipe.gd" id="11_y03pl"]
+[ext_resource type="Resource" uid="uid://dmotmui014scv" path="res://resources/buildings/water_wheel.tres" id="12_mg8ma"]
+[ext_resource type="Resource" uid="uid://bj1sf65nj1ls4" path="res://resources/buildings/windmill.tres" id="13_t0rp5"]
+[ext_resource type="Resource" uid="uid://bi7lgjeh6d42k" path="res://resources/buildings/pallisade.tres" id="14_y37y7"]
+
+[resource]
+script = ExtResource("9_11cus")
+name = "Bakery"
+building_type = 2
+desc = "A place for making baed goods."
+construction_cost = Dictionary[ExtResource("4_kkk2q"), int]({
+ExtResource("5_tbnac"): 20,
+ExtResource("6_8f880"): 5,
+ExtResource("7_b5qrn"): 10
+})
+construcion_staff = Dictionary[int, int]({
+3: 10
+})
+turns_to_build = 2
+staff = Dictionary[int, int]({
+3: 5
+})
+production_slots = 2
+upgrade_buildings = Array[ExtResource("9_11cus")]([ExtResource("12_mg8ma"), ExtResource("13_t0rp5"), ExtResource("14_y37y7")])
+metadata/_custom_type_script = "uid://cydsc3td64w0o"

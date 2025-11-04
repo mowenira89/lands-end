@@ -1,0 +1,76 @@
+[gd_scene load_steps=5 format=3 uid="uid://yc31nwnfd2jq"]
+
+[ext_resource type="Script" uid="uid://c17dmbp61g7hx" path="res://menus/district_view/district_button.gd" id="1_e0bb6"]
+[ext_resource type="Texture2D" uid="uid://h00170kwy7kv" path="res://menus/district_view/frame.png" id="2_al6el"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e0bb6"]
+bg_color = Color(0.8159404, 0.758884, 0.38937137, 1)
+
+[sub_resource type="Theme" id="Theme_al6el"]
+Button/styles/normal = SubResource("StyleBoxFlat_e0bb6")
+
+[node name="DistrictButton" type="ColorRect"]
+custom_minimum_size = Vector2(150, 150)
+offset_right = 90.0
+offset_bottom = 90.0
+theme = SubResource("Theme_al6el")
+color = Color(0.20192254, 0.21730098, 0.20437583, 1)
+script = ExtResource("1_e0bb6")
+
+[node name="BuildingButton" type="TextureButton" parent="."]
+custom_minimum_size = Vector2(90, 90)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -30.0
+offset_top = -30.0
+offset_right = 30.0
+offset_bottom = 30.0
+grow_horizontal = 2
+grow_vertical = 2
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Construction" type="ColorRect" parent="BuildingButton"]
+visible = false
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0.8509804)
+
+[node name="Label" type="Label" parent="BuildingButton/Construction"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 66
+text = "1"
+horizontal_alignment = 1
+
+[node name="Frame" type="TextureRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_al6el")
+
+[connection signal="gui_input" from="." to="." method="_on_gui_input"]
+[connection signal="gui_input" from="BuildingButton" to="." method="_on_building_button_gui_input"]
+[connection signal="pressed" from="BuildingButton" to="." method="_on_building_button_pressed"]
+[connection signal="gui_input" from="BuildingButton/Construction" to="." method="_on_construction_gui_input"]

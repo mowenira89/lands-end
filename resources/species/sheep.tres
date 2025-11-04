@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="Species" load_steps=6 format=3 uid="uid://cpgi31kgbiubp"]
+
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="1_855s7"]
+[ext_resource type="Resource" uid="uid://cqhbrwmuyhhnb" path="res://resources/stuff/wool.tres" id="2_7c78q"]
+[ext_resource type="Resource" uid="uid://bmws1mlrenym4" path="res://resources/stuff/meat.tres" id="2_twtcx"]
+[ext_resource type="Script" uid="uid://cql7qljr6m0eh" path="res://data/species.gd" id="3_r6xet"]
+[ext_resource type="Resource" uid="uid://rk56y5f2253f" path="res://resources/stuff/horn.tres" id="5_1o5rd"]
+
+[resource]
+script = ExtResource("3_r6xet")
+name = "Sheep"
+kind = 1
+diet = 2
+habitat = Array[int]([0, 4])
+kill_produce = Dictionary[ExtResource("1_855s7"), float]({
+ExtResource("2_twtcx"): 1.0,
+ExtResource("5_1o5rd"): 1.0
+})
+harvest_produce = Dictionary[ExtResource("1_855s7"), float]({
+ExtResource("2_7c78q"): 2.0
+})
+pop_factor = 800.0
+defense = 2.0
+speed = 1.0
+domestic_difficulty = 10.0
+rarity = 70.0
+steed = true
+game = true
+metadata/_custom_type_script = "uid://cql7qljr6m0eh"

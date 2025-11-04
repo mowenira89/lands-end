@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Stuff" load_steps=2 format=3 uid="uid://drh4ww4bwd8o3"]
+
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="1_0ljdp"]
+
+[resource]
+script = ExtResource("1_0ljdp")
+name = "Chitin"
+natural = true
+metadata/_custom_type_script = "uid://1guolnr2part"

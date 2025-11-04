@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Stuff" load_steps=2 format=3 uid="uid://c5kf5cqppfxfh"]
+
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="1_o2lc0"]
+
+[resource]
+script = ExtResource("1_o2lc0")
+name = "Lobster Powder"
+qualities = Dictionary[int, float]({
+5: 2.0
+})
+vitamins = Array[int]([5])
+manufactured = true
+metadata/_custom_type_script = "uid://1guolnr2part"

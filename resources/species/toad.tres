@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="Species" load_steps=5 format=3 uid="uid://bv5nq067ntp3n"]
+
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="1_w2cd2"]
+[ext_resource type="Resource" uid="uid://bmws1mlrenym4" path="res://resources/stuff/meat.tres" id="2_j3dl1"]
+[ext_resource type="Resource" uid="uid://180it5fdk37f" path="res://resources/stuff/toad_wart.tres" id="2_ucfn7"]
+[ext_resource type="Script" uid="uid://cql7qljr6m0eh" path="res://data/species.gd" id="3_ucfn7"]
+
+[resource]
+script = ExtResource("3_ucfn7")
+name = "Toad"
+kind = 4
+diet = 3
+habitat = Array[int]([2])
+kill_produce = Dictionary[ExtResource("1_w2cd2"), float]({
+ExtResource("2_j3dl1"): 1.0,
+ExtResource("2_ucfn7"): 1.0
+})
+harvest_produce = Dictionary[ExtResource("1_w2cd2"), float]({
+ExtResource("2_ucfn7"): 1.0
+})
+pop_factor = 900.0
+speed = 4.0
+rarity = 50.0
+game = true
+metadata/_custom_type_script = "uid://cql7qljr6m0eh"

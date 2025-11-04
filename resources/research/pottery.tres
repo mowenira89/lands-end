@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="Research" load_steps=7 format=3 uid="uid://bsmej0cx1n333"]
+
+[ext_resource type="Script" uid="uid://cyp0jn8aqx8c3" path="res://data/events/effect.gd" id="2_c2xll"]
+[ext_resource type="Script" uid="uid://sv35y3uxi1d4" path="res://data/research.gd" id="3_6u4h0"]
+[ext_resource type="Resource" uid="uid://b14dvje1kiwvm" path="res://resources/buildings/workshop_pottery.tres" id="4_03xvi"]
+[ext_resource type="Script" uid="uid://cydsc3td64w0o" path="res://data/building.gd" id="4_5wy8x"]
+[ext_resource type="Script" uid="uid://bgsfrx2iewkdg" path="res://data/recipe.gd" id="5_rkwau"]
+[ext_resource type="Resource" uid="uid://c32rqomxlhyyo" path="res://resources/recipes/camp_earthware.tres" id="6_hgk7h"]
+
+[resource]
+script = ExtResource("3_6u4h0")
+name = "Pottery"
+CLASS = 3
+unlocked_buildings = Array[ExtResource("4_5wy8x")]([ExtResource("4_03xvi")])
+unlocked_recipes = Array[ExtResource("5_rkwau")]([ExtResource("6_hgk7h")])
+exp_to_unlock = 10.0
+difficulty = 90.0
+message = "Your followers have unloced the secrets of pottery!"
+metadata/_custom_type_script = "uid://sv35y3uxi1d4"

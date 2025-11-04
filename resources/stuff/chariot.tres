@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Stuff" load_steps=3 format=3 uid="uid://5nan1ehojfdi"]
+
+[ext_resource type="Script" uid="uid://sv35y3uxi1d4" path="res://data/research.gd" id="1_je807"]
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="2_cn5wr"]
+
+[resource]
+script = ExtResource("2_cn5wr")
+name = "Chariot"
+qualities = Dictionary[int, float]({
+9: 2.0
+})
+value = 55.0
+metadata/_custom_type_script = "uid://1guolnr2part"

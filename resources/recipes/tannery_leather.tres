@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="Recipe" load_steps=6 format=3 uid="uid://cwcnq5wpinotb"]
+
+[ext_resource type="Script" uid="uid://sv35y3uxi1d4" path="res://data/research.gd" id="1_mi677"]
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="2_yrrqs"]
+[ext_resource type="Resource" uid="uid://wi743x1twlm7" path="res://resources/stuff/pelt.tres" id="3_cq7mv"]
+[ext_resource type="Resource" uid="uid://wi743x1twlm7" path="res://resources/stuff/leather.tres" id="4_ixiq3"]
+[ext_resource type="Script" uid="uid://bgsfrx2iewkdg" path="res://data/recipe.gd" id="5_16it1"]
+
+[resource]
+script = ExtResource("5_16it1")
+name = "Leather"
+recipe_id = "tannery_leather"
+input = Dictionary[ExtResource("2_yrrqs"), int]({
+ExtResource("3_cq7mv"): 1
+})
+output = Dictionary[ExtResource("2_yrrqs"), int]({
+ExtResource("4_ixiq3"): 2
+})
+metadata/_custom_type_script = "uid://bgsfrx2iewkdg"

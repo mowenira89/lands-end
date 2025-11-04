@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="Recipe" load_steps=6 format=3 uid="uid://ddholxghoahcu"]
+
+[ext_resource type="Script" uid="uid://sv35y3uxi1d4" path="res://data/research.gd" id="1_svrat"]
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="2_n7us6"]
+[ext_resource type="Resource" uid="uid://rk56y5f2253f" path="res://resources/stuff/horn.tres" id="3_lwhid"]
+[ext_resource type="Resource" uid="uid://crrk2wy72hamd" path="res://resources/stuff/horn_carving.tres" id="4_uuqfr"]
+[ext_resource type="Script" uid="uid://bgsfrx2iewkdg" path="res://data/recipe.gd" id="5_7rjh6"]
+
+[resource]
+script = ExtResource("5_7rjh6")
+name = "Horn Carving"
+recipe_id = "camp_horn_carving"
+input = Dictionary[ExtResource("2_n7us6"), int]({
+ExtResource("3_lwhid"): 1
+})
+output = Dictionary[ExtResource("2_n7us6"), int]({
+ExtResource("4_uuqfr"): 1
+})
+unlocked = true
+metadata/_custom_type_script = "uid://bgsfrx2iewkdg"

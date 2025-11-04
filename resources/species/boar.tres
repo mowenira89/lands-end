@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="Species" load_steps=5 format=3 uid="uid://ntotipxdujmt"]
+
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="1_3ry3f"]
+[ext_resource type="Resource" uid="uid://bmws1mlrenym4" path="res://resources/stuff/meat.tres" id="2_f6o61"]
+[ext_resource type="Resource" uid="uid://wi743x1twlm7" path="res://resources/stuff/pelt.tres" id="3_qaeq4"]
+[ext_resource type="Script" uid="uid://cql7qljr6m0eh" path="res://data/species.gd" id="4_ur5po"]
+
+[resource]
+script = ExtResource("4_ur5po")
+name = "Boar"
+kind = 1
+habitat = Array[int]([0, 2, 1, 4, 3])
+kill_produce = Dictionary[ExtResource("1_3ry3f"), float]({
+ExtResource("2_f6o61"): 2.0,
+ExtResource("3_qaeq4"): 2.0
+})
+pop_factor = 1000.0
+offense = 4.0
+defense = 4.0
+speed = 3.0
+domestic_difficulty = 65.0
+rarity = 45.0
+steed = true
+game = true
+metadata/_custom_type_script = "uid://cql7qljr6m0eh"

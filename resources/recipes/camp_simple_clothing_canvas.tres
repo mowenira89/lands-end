@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="Recipe" load_steps=5 format=3 uid="uid://dgguhhcsws273"]
+
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="2_dqfy4"]
+[ext_resource type="Resource" uid="uid://dys2rwmeebl6o" path="res://resources/stuff/canvas.tres" id="3_k6jcn"]
+[ext_resource type="Resource" uid="uid://isphdm3gy3r1" path="res://resources/stuff/simple_clothing.tres" id="4_sodjh"]
+[ext_resource type="Script" uid="uid://bgsfrx2iewkdg" path="res://data/recipe.gd" id="5_xtu3s"]
+
+[resource]
+script = ExtResource("5_xtu3s")
+name = "Simple Clothing (Canvas)"
+recipe_id = "camp_clothing_canvas"
+input = Dictionary[ExtResource("2_dqfy4"), int]({
+ExtResource("3_k6jcn"): 1
+})
+output = Dictionary[ExtResource("2_dqfy4"), int]({
+ExtResource("4_sodjh"): 1
+})
+exp_to = Array[String](["Tailoring"])
+metadata/_custom_type_script = "uid://bgsfrx2iewkdg"

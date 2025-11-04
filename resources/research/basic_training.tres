@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Research" load_steps=3 format=3 uid="uid://544rubew2wdo"]
+
+[ext_resource type="Script" uid="uid://cyp0jn8aqx8c3" path="res://data/events/effect.gd" id="1_u4ebv"]
+[ext_resource type="Script" uid="uid://sv35y3uxi1d4" path="res://data/research.gd" id="2_w5jn2"]
+
+[resource]
+script = ExtResource("2_w5jn2")
+name = "Basic Training"
+CLASS = 1
+unlocked_buildings = Array[String](["Drilling Field", "Barracks"])
+exp_to_unlock = 20.0
+difficulty = 20.0
+message = "Your soldiers require training, and a place to sleep. Drilling Field and Barracks now available."
+metadata/_custom_type_script = "uid://sv35y3uxi1d4"

@@ -1,0 +1,18 @@
+[gd_scene load_steps=2 format=3 uid="uid://ch0dgjyx8vkg0"]
+
+[ext_resource type="Script" uid="uid://c054o77fo2sk2" path="res://board/foldable_container.gd" id="1_up181"]
+
+[node name="FoldableContainer" type="FoldableContainer"]
+custom_minimum_size = Vector2(100, 0)
+theme_override_font_sizes/font_size = 28
+folded = true
+title = "---"
+title_alignment = 1
+script = ExtResource("1_up181")
+
+[node name="Grid" type="HBoxContainer" parent="."]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[connection signal="gui_input" from="." to="." method="_on_gui_input"]

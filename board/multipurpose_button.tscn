@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://bvdmmgnxxllbu"]
+
+[ext_resource type="Script" uid="uid://byg7uk2f5o0xj" path="res://board/multipurpose_button.gd" id="1_7h0od"]
+
+[node name="MultipurposeButton" type="TextureButton"]
+custom_minimum_size = Vector2(75, 75)
+script = ExtResource("1_7h0od")
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

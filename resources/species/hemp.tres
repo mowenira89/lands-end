@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Species" load_steps=4 format=3 uid="uid://dperihm5u2cec"]
+
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="1_0kn3u"]
+[ext_resource type="Resource" uid="uid://bcpxofaciwmwc" path="res://resources/stuff/fiber.tres" id="2_3312h"]
+[ext_resource type="Script" uid="uid://cql7qljr6m0eh" path="res://data/species.gd" id="3_f737j"]
+
+[resource]
+script = ExtResource("3_f737j")
+name = "Hemp"
+kind = 9
+diet = 4
+habitat = Array[int]([0, 3, 4])
+kill_produce = Dictionary[ExtResource("1_0kn3u"), float]({
+ExtResource("2_3312h"): 3.0
+})
+rarity = 80.0
+metadata/_custom_type_script = "uid://cql7qljr6m0eh"

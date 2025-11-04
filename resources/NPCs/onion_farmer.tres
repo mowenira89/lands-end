@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="Person" load_steps=9 format=3 uid="uid://b3b0w0233xymu"]
+
+[ext_resource type="Script" uid="uid://dsmkj4ogocjsc" path="res://data/buff.gd" id="1_yk7aq"]
+[ext_resource type="Script" uid="uid://df0ubl3ed2kks" path="res://data/crop.gd" id="2_k3187"]
+[ext_resource type="Resource" uid="uid://2fo2xnpvvmos" path="res://resources/crops/onion.tres" id="3_axgcq"]
+[ext_resource type="Script" uid="uid://kgv06dtut625" path="res://data/buffs/crop_growth_buff.gd" id="3_vxq6h"]
+[ext_resource type="Script" uid="uid://gbrjpbykuvv" path="res://data/person.gd" id="4_axgcq"]
+[ext_resource type="Resource" uid="uid://bji5lmg2ducvx" path="res://resources/crops/allium.tres" id="4_k8f2q"]
+
+[sub_resource type="Resource" id="Resource_k8f2q"]
+script = ExtResource("3_vxq6h")
+amount = 0.2
+crop = Array[ExtResource("2_k3187")]([ExtResource("3_axgcq"), ExtResource("4_k8f2q")])
+metadata/_custom_type_script = "uid://kgv06dtut625"
+
+[sub_resource type="Resource" id="Resource_s7kx0"]
+script = ExtResource("3_vxq6h")
+amount = 0.5
+crop = Array[ExtResource("2_k3187")]([ExtResource("3_axgcq"), ExtResource("4_k8f2q")])
+metadata/_custom_type_script = "uid://kgv06dtut625"
+
+[resource]
+script = ExtResource("4_axgcq")
+title = "Onion Farmer"
+CLASS = 3
+description = "Increases yield of onion and allium."
+boss_buffs = Array[ExtResource("1_yk7aq")]([SubResource("Resource_k8f2q")])
+duke_buffs = Array[ExtResource("1_yk7aq")]([SubResource("Resource_s7kx0")])
+level = 1
+metadata/_custom_type_script = "uid://gbrjpbykuvv"

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Stuff" load_steps=3 format=3 uid="uid://b3s3man4cq6kp"]
+
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="1_mjb8g"]
+[ext_resource type="Script" uid="uid://sv35y3uxi1d4" path="res://data/research.gd" id="1_r60f2"]
+
+[resource]
+script = ExtResource("1_mjb8g")
+name = "Iron Ore"
+qualities = Dictionary[int, float]({
+7: 35.0
+})
+value = 4.0
+mineable_from = Array[int]([4])
+metadata/_custom_type_script = "uid://1guolnr2part"

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Research" load_steps=3 format=3 uid="uid://lmibc28svj0i"]
+
+[ext_resource type="Script" uid="uid://dsmkj4ogocjsc" path="res://data/buff.gd" id="1_44w4u"]
+[ext_resource type="Script" uid="uid://sv35y3uxi1d4" path="res://data/research.gd" id="2_c2er2"]
+
+[resource]
+script = ExtResource("2_c2er2")
+name = "Metallurgy"
+CLASS = 3
+unlocked_buildings = Array[String](["Smeltery", "Blacksmith"])
+exp_to_unlock = 10.0
+difficulty = 75.0
+message = "Your followers have unlocked the secrets of metallurgy!"
+metadata/_custom_type_script = "uid://sv35y3uxi1d4"

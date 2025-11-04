@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Stuff" load_steps=3 format=3 uid="uid://cnp3804n0ux33"]
+
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="1_v6gxx"]
+[ext_resource type="Script" uid="uid://sv35y3uxi1d4" path="res://data/research.gd" id="1_xl07b"]
+
+[resource]
+script = ExtResource("1_v6gxx")
+name = "Salt"
+qualities = Dictionary[int, float]({
+5: 1.0,
+7: 10.0
+})
+value = 5.0
+mineable_from = Array[int]([1])
+metadata/_custom_type_script = "uid://1guolnr2part"

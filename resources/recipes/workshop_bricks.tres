@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="Recipe" load_steps=5 format=3 uid="uid://bto37t1ljosgh"]
+
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="2_7ci7h"]
+[ext_resource type="Resource" uid="uid://dkl8x3i4ujdmh" path="res://resources/stuff/clay.tres" id="3_4i3ni"]
+[ext_resource type="Resource" uid="uid://j7yqpg68dh0x" path="res://resources/stuff/bricks.tres" id="4_8ltjr"]
+[ext_resource type="Script" uid="uid://bgsfrx2iewkdg" path="res://data/recipe.gd" id="5_l8w6b"]
+
+[resource]
+script = ExtResource("5_l8w6b")
+name = "Bricks"
+recipe_id = "workshop_bricks"
+input = Dictionary[ExtResource("2_7ci7h"), int]({
+ExtResource("3_4i3ni"): 1
+})
+output = Dictionary[ExtResource("2_7ci7h"), int]({
+ExtResource("4_8ltjr"): 2
+})
+unlocked = true
+exp_to = Array[String](["Masonry"])
+metadata/_custom_type_script = "uid://bgsfrx2iewkdg"

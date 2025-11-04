@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Stuff" load_steps=3 format=3 uid="uid://dcujr23bhe80"]
+
+[ext_resource type="Script" uid="uid://sv35y3uxi1d4" path="res://data/research.gd" id="1_7nq6c"]
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="2_ydc51"]
+
+[resource]
+script = ExtResource("2_ydc51")
+name = "Flax"
+value = 4.0
+exp_to = Array[ExtResource("1_7nq6c")]([null])
+mineable_from = Array[int]([0])
+metadata/_custom_type_script = "uid://1guolnr2part"

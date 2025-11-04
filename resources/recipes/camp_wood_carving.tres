@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="Recipe" load_steps=5 format=3 uid="uid://b2pj4kh180jt6"]
+
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="1_eovxq"]
+[ext_resource type="Resource" uid="uid://ci7xc07dpcpek" path="res://resources/stuff/wood.tres" id="2_jw56u"]
+[ext_resource type="Resource" uid="uid://be8uvh67510kb" path="res://resources/stuff/wood_carving.tres" id="3_jt118"]
+[ext_resource type="Script" uid="uid://bgsfrx2iewkdg" path="res://data/recipe.gd" id="4_06ee3"]
+
+[resource]
+script = ExtResource("4_06ee3")
+name = "Wood Carving"
+recipe_id = "camp_wood_carving"
+input = Dictionary[ExtResource("1_eovxq"), int]({
+ExtResource("2_jw56u"): 1
+})
+output = Dictionary[ExtResource("1_eovxq"), int]({
+ExtResource("3_jt118"): 1
+})
+unlocked = true
+exp_to = Array[String](["Carpentry"])
+metadata/_custom_type_script = "uid://bgsfrx2iewkdg"

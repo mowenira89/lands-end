@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Stuff" load_steps=3 format=3 uid="uid://bdbrts1kwmw2a"]
+
+[ext_resource type="Script" uid="uid://sv35y3uxi1d4" path="res://data/research.gd" id="1_hhbyg"]
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="2_sp12b"]
+
+[resource]
+script = ExtResource("2_sp12b")
+name = "Iron Sword"
+qualities = Dictionary[int, float]({
+9: 3.0
+})
+value = 25.0
+metadata/_custom_type_script = "uid://1guolnr2part"

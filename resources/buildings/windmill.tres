@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="Building" load_steps=14 format=3 uid="uid://bj1sf65nj1ls4"]
+
+[ext_resource type="Script" uid="uid://cql7qljr6m0eh" path="res://data/species.gd" id="1_gu3oo"]
+[ext_resource type="Script" uid="uid://dsmkj4ogocjsc" path="res://data/buff.gd" id="2_xlu16"]
+[ext_resource type="Script" uid="uid://ccm2i36mug8s5" path="res://data/condition.gd" id="3_ygd4a"]
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="4_adptm"]
+[ext_resource type="Resource" uid="uid://b0mawr070wm1f" path="res://resources/stuff/lumber.tres" id="5_enbqq"]
+[ext_resource type="Resource" uid="uid://4dmfouv5lb7u" path="res://resources/stuff/cut_stone.tres" id="6_v512k"]
+[ext_resource type="Resource" uid="uid://d0m4h2tsxvfuw" path="res://resources/stuff/rope.tres" id="7_v1pd1"]
+[ext_resource type="Resource" uid="uid://dys2rwmeebl6o" path="res://resources/stuff/canvas.tres" id="8_b5xom"]
+[ext_resource type="Script" uid="uid://c7267ldl7rrh7" path="res://data/district.gd" id="9_fjrb8"]
+[ext_resource type="Script" uid="uid://cydsc3td64w0o" path="res://data/building.gd" id="10_8wajv"]
+[ext_resource type="Script" uid="uid://53v6nxik0p28" path="res://data/level_up_slate.gd" id="11_mr01t"]
+[ext_resource type="Texture2D" uid="uid://dlsdk5legpeqr" path="res://images/buildings/windmill.png" id="11_xlu16"]
+[ext_resource type="Script" uid="uid://bgsfrx2iewkdg" path="res://data/recipe.gd" id="12_w13cb"]
+
+[resource]
+script = ExtResource("10_8wajv")
+image = ExtResource("11_xlu16")
+name = "Windmill"
+building_type = 6
+desc = "Uses the power of wind to improve production."
+construction_cost = Dictionary[ExtResource("4_adptm"), int]({
+ExtResource("5_enbqq"): 25,
+ExtResource("6_v512k"): 5,
+ExtResource("7_v1pd1"): 5,
+ExtResource("8_b5xom"): 10
+})
+construcion_staff = Dictionary[int, int]({
+3: 10
+})
+turns_to_build = 3
+construction_level = 2.0
+upgrade_only = true
+extention_message = "Improves production 50%"
+metadata/_custom_type_script = "uid://cydsc3td64w0o"

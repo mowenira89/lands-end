@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="Building" load_steps=12 format=3 uid="uid://bdm1uxuqoueel"]
+
+[ext_resource type="Script" uid="uid://cql7qljr6m0eh" path="res://data/species.gd" id="1_pkqv8"]
+[ext_resource type="Script" uid="uid://dsmkj4ogocjsc" path="res://data/buff.gd" id="2_5fehw"]
+[ext_resource type="Script" uid="uid://ccm2i36mug8s5" path="res://data/condition.gd" id="3_kpcyt"]
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="4_hetnf"]
+[ext_resource type="Resource" uid="uid://ci7xc07dpcpek" path="res://resources/stuff/wood.tres" id="5_dvelb"]
+[ext_resource type="Resource" uid="uid://d0m4h2tsxvfuw" path="res://resources/stuff/rope.tres" id="6_xb0qi"]
+[ext_resource type="Script" uid="uid://c7267ldl7rrh7" path="res://data/district.gd" id="7_13jbt"]
+[ext_resource type="Script" uid="uid://cydsc3td64w0o" path="res://data/building.gd" id="8_eplak"]
+[ext_resource type="Script" uid="uid://53v6nxik0p28" path="res://data/level_up_slate.gd" id="9_4w5jg"]
+[ext_resource type="Texture2D" uid="uid://s3auwgo5cgns" path="res://images/buildings/ranger_station.png" id="9_5fehw"]
+[ext_resource type="Script" uid="uid://bgsfrx2iewkdg" path="res://data/recipe.gd" id="10_ytl30"]
+
+[resource]
+script = ExtResource("8_eplak")
+image = ExtResource("9_5fehw")
+name = "Ranger Lodge"
+desc = "A place for rangers to congregate. Only allows gathering."
+construction_cost = Dictionary[ExtResource("4_hetnf"), int]({
+ExtResource("5_dvelb"): 25,
+ExtResource("6_xb0qi"): 5
+})
+construcion_staff = Dictionary[int, int]({
+3: 10
+})
+turns_to_build = 2
+staff = Dictionary[int, int]({
+3: 10
+})
+production_slots = 2
+gather = true
+construction_level = 2.0
+extention_message = "Gathering efficiency up 50%"
+metadata/_custom_type_script = "uid://cydsc3td64w0o"

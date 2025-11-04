@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Stuff" load_steps=3 format=3 uid="uid://ci7xc07dpcpek"]
+
+[ext_resource type="Script" uid="uid://sv35y3uxi1d4" path="res://data/research.gd" id="1_bpvps"]
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="1_uhw8i"]
+
+[resource]
+script = ExtResource("1_uhw8i")
+name = "Wood"
+qualities = Dictionary[int, float]({
+2: 2.0,
+6: 100.0
+})
+mineable_from = Array[int]([0, 2, 3, 4])
+metadata/_custom_type_script = "uid://1guolnr2part"

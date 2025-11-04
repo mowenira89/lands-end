@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Recipe" load_steps=4 format=3 uid="uid://ph015nopxrb"]
+
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="2_pwobl"]
+[ext_resource type="Resource" uid="uid://d0m4h2tsxvfuw" path="res://resources/stuff/rope.tres" id="4_mq0el"]
+[ext_resource type="Script" uid="uid://bgsfrx2iewkdg" path="res://data/recipe.gd" id="5_2m15m"]
+
+[resource]
+script = ExtResource("5_2m15m")
+name = "Rope"
+recipe_id = "camp_rope"
+input = Dictionary[ExtResource("2_pwobl"), int]({
+null: 1
+})
+output = Dictionary[ExtResource("2_pwobl"), int]({
+ExtResource("4_mq0el"): 1
+})
+exp_to = Array[String](["Workshop"])
+metadata/_custom_type_script = "uid://bgsfrx2iewkdg"

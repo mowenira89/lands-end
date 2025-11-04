@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Research" load_steps=3 format=3 uid="uid://by5g8ltyhc8r2"]
+
+[ext_resource type="Script" uid="uid://cyp0jn8aqx8c3" path="res://data/events/effect.gd" id="1_43eui"]
+[ext_resource type="Script" uid="uid://sv35y3uxi1d4" path="res://data/research.gd" id="2_eamtb"]
+
+[resource]
+script = ExtResource("2_eamtb")
+name = "Masonry"
+CLASS = 3
+unlocked_buildings = Array[String](["Masonry Workshop"])
+exp_to_unlock = 20.0
+difficulty = 60.0
+message = "Your followers have become familiar with masonry. Why not build a worshop dedicated to it?"
+metadata/_custom_type_script = "uid://sv35y3uxi1d4"

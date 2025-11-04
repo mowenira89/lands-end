@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="Building" load_steps=14 format=3 uid="uid://dlyaa4qc0itf"]
+
+[ext_resource type="Script" uid="uid://cql7qljr6m0eh" path="res://data/species.gd" id="1_rf256"]
+[ext_resource type="Script" uid="uid://dsmkj4ogocjsc" path="res://data/buff.gd" id="2_gil5g"]
+[ext_resource type="Script" uid="uid://ccm2i36mug8s5" path="res://data/condition.gd" id="3_yj0lh"]
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="4_5ckh8"]
+[ext_resource type="Resource" uid="uid://b0mawr070wm1f" path="res://resources/stuff/lumber.tres" id="5_hg20s"]
+[ext_resource type="Resource" uid="uid://4dmfouv5lb7u" path="res://resources/stuff/cut_stone.tres" id="6_aeyfj"]
+[ext_resource type="Resource" uid="uid://d0m4h2tsxvfuw" path="res://resources/stuff/rope.tres" id="7_ag8qe"]
+[ext_resource type="Script" uid="uid://c7267ldl7rrh7" path="res://data/district.gd" id="8_eblv2"]
+[ext_resource type="Script" uid="uid://cydsc3td64w0o" path="res://data/building.gd" id="9_oq4hr"]
+[ext_resource type="Script" uid="uid://53v6nxik0p28" path="res://data/level_up_slate.gd" id="10_frtq0"]
+[ext_resource type="Script" uid="uid://bgsfrx2iewkdg" path="res://data/recipe.gd" id="11_xu63j"]
+[ext_resource type="Resource" uid="uid://ceim4ufad33se" path="res://resources/recipes/mason_cut_stone.tres" id="12_vcjad"]
+[ext_resource type="Resource" uid="uid://btqmi1tnvddyu" path="res://resources/recipes/mason_stone_carving.tres" id="13_ll13s"]
+
+[resource]
+script = ExtResource("9_oq4hr")
+name = "Masonry Workshop"
+building_type = 2
+desc = "A place for making bricks and shaping stone. "
+construction_cost = Dictionary[ExtResource("4_5ckh8"), int]({
+ExtResource("5_hg20s"): 25,
+ExtResource("6_aeyfj"): 10,
+ExtResource("7_ag8qe"): 5
+})
+construcion_staff = Dictionary[int, int]({
+3: 10
+})
+turns_to_build = 2
+staff = Dictionary[int, int]({
+3: 10
+})
+recipes = Array[ExtResource("11_xu63j")]([ExtResource("12_vcjad"), ExtResource("13_ll13s")])
+production_slots = 2
+construction_level = 3.0
+metadata/_custom_type_script = "uid://cydsc3td64w0o"

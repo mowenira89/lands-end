@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="Recipe" load_steps=5 format=3 uid="uid://btqmi1tnvddyu"]
+
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="1_mip2r"]
+[ext_resource type="Resource" uid="uid://c4wf5wjed8mso" path="res://resources/stuff/stone.tres" id="2_x6jbh"]
+[ext_resource type="Resource" uid="uid://b1t1u18k7l118" path="res://resources/stuff/stone_carving.tres" id="3_gowas"]
+[ext_resource type="Script" uid="uid://bgsfrx2iewkdg" path="res://data/recipe.gd" id="4_emlu8"]
+
+[resource]
+script = ExtResource("4_emlu8")
+name = "Stone Carving"
+recipe_id = "mason_stone_carving"
+input = Dictionary[ExtResource("1_mip2r"), int]({
+ExtResource("2_x6jbh"): 1
+})
+output = Dictionary[ExtResource("1_mip2r"), int]({
+ExtResource("3_gowas"): 3
+})
+unlocked = true
+metadata/_custom_type_script = "uid://bgsfrx2iewkdg"

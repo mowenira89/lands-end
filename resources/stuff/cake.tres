@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Stuff" load_steps=3 format=3 uid="uid://b2wp0vv03jsrw"]
+
+[ext_resource type="Script" uid="uid://sv35y3uxi1d4" path="res://data/research.gd" id="1_fjkmx"]
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="2_fbqs4"]
+
+[resource]
+script = ExtResource("2_fbqs4")
+name = "Cake"
+qualities = Dictionary[int, float]({
+0: 3.0,
+5: 4.0
+})
+value = 7.0
+metadata/_custom_type_script = "uid://1guolnr2part"

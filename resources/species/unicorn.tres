@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="Species" load_steps=4 format=3 uid="uid://u4xj0qh8mtb5"]
+
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="1_waasn"]
+[ext_resource type="Resource" uid="uid://c4bymxbto0o6" path="res://resources/stuff/cursed_meat.tres" id="2_aap04"]
+[ext_resource type="Script" uid="uid://cql7qljr6m0eh" path="res://data/species.gd" id="3_lg711"]
+
+[resource]
+script = ExtResource("3_lg711")
+name = "Unicorn"
+diet = 2
+habitat = Array[int]([4])
+kill_produce = Dictionary[ExtResource("1_waasn"), float]({
+ExtResource("2_aap04"): 2.0
+})
+pop_factor = 50.0
+offense = 9.0
+defense = 9.0
+speed = 9.0
+domestic_difficulty = 99.0
+rarity = 1.0
+steed = true
+game = true
+metadata/_custom_type_script = "uid://cql7qljr6m0eh"

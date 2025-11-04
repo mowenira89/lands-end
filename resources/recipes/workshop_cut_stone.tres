@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="Recipe" load_steps=5 format=3 uid="uid://iou4a10bvu0u"]
+
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="1_a4w38"]
+[ext_resource type="Resource" uid="uid://c4wf5wjed8mso" path="res://resources/stuff/stone.tres" id="2_6a5ro"]
+[ext_resource type="Resource" uid="uid://4dmfouv5lb7u" path="res://resources/stuff/cut_stone.tres" id="3_mklsc"]
+[ext_resource type="Script" uid="uid://bgsfrx2iewkdg" path="res://data/recipe.gd" id="4_pt512"]
+
+[resource]
+script = ExtResource("4_pt512")
+name = "Cut Stone"
+recipe_id = "workshop_cut_stone"
+turns = 2
+input = Dictionary[ExtResource("1_a4w38"), int]({
+ExtResource("2_6a5ro"): 1
+})
+output = Dictionary[ExtResource("1_a4w38"), int]({
+ExtResource("3_mklsc"): 1
+})
+unlocked = true
+exp_to = Array[String](["Masonry"])
+metadata/_custom_type_script = "uid://bgsfrx2iewkdg"

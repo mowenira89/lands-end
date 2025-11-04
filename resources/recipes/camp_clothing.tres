@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="Recipe" load_steps=5 format=3 uid="uid://iqtwyuj31vht"]
+
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="2_rm6l7"]
+[ext_resource type="Resource" uid="uid://wi743x1twlm7" path="res://resources/stuff/pelt.tres" id="3_6wmjl"]
+[ext_resource type="Resource" uid="uid://isphdm3gy3r1" path="res://resources/stuff/simple_clothing.tres" id="4_3ox5x"]
+[ext_resource type="Script" uid="uid://bgsfrx2iewkdg" path="res://data/recipe.gd" id="5_c08la"]
+
+[resource]
+script = ExtResource("5_c08la")
+name = "Simple Clothing (Pelt)"
+recipe_id = "camp_clothing"
+input = Dictionary[ExtResource("2_rm6l7"), int]({
+ExtResource("3_6wmjl"): 1
+})
+output = Dictionary[ExtResource("2_rm6l7"), int]({
+ExtResource("4_3ox5x"): 1
+})
+unlocked = true
+metadata/_custom_type_script = "uid://bgsfrx2iewkdg"

@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="Person" load_steps=8 format=3 uid="uid://b0v33657owuiq"]
+
+[ext_resource type="Script" uid="uid://yw4ao3pn011l" path="res://data/beliefs.gd" id="1_83vbx"]
+[ext_resource type="Script" uid="uid://dsmkj4ogocjsc" path="res://data/buff.gd" id="2_0ufxa"]
+[ext_resource type="Script" uid="uid://b45mplkbjn0cv" path="res://data/buffs/hunting_buff.gd" id="3_0ufxa"]
+[ext_resource type="Script" uid="uid://gbrjpbykuvv" path="res://data/person.gd" id="3_au735"]
+
+[sub_resource type="Resource" id="Resource_nfg75"]
+script = ExtResource("1_83vbx")
+metadata/_custom_type_script = "uid://yw4ao3pn011l"
+
+[sub_resource type="Resource" id="Resource_au735"]
+script = ExtResource("3_0ufxa")
+amt = 0.2
+metadata/_custom_type_script = "uid://b45mplkbjn0cv"
+
+[sub_resource type="Resource" id="Resource_2xus5"]
+script = ExtResource("3_0ufxa")
+amt = 0.5
+metadata/_custom_type_script = "uid://b45mplkbjn0cv"
+
+[resource]
+script = ExtResource("3_au735")
+title = "Seasoned Hunter"
+CLASS = 3
+description = "Increases effectiveness of hunting. "
+beliefs = SubResource("Resource_nfg75")
+offense = 3.0
+defense = 3.0
+speed = 3.0
+boss_buffs = Array[ExtResource("2_0ufxa")]([SubResource("Resource_au735")])
+duke_buffs = Array[ExtResource("2_0ufxa")]([SubResource("Resource_2xus5")])
+level = 1
+metadata/_custom_type_script = "uid://gbrjpbykuvv"

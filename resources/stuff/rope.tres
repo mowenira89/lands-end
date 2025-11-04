@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Stuff" load_steps=3 format=3 uid="uid://d0m4h2tsxvfuw"]
+
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="1_7t7h4"]
+[ext_resource type="Script" uid="uid://sv35y3uxi1d4" path="res://data/research.gd" id="1_rdkq8"]
+
+[resource]
+script = ExtResource("1_7t7h4")
+name = "Rope"
+value = 3.0
+metadata/_custom_type_script = "uid://1guolnr2part"

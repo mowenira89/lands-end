@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="Recipe" load_steps=6 format=3 uid="uid://d06awmcq5cc8q"]
+
+[ext_resource type="Script" uid="uid://sv35y3uxi1d4" path="res://data/research.gd" id="1_n6ddx"]
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="2_i021e"]
+[ext_resource type="Resource" uid="uid://bcpxofaciwmwc" path="res://resources/stuff/fiber.tres" id="3_dvw0j"]
+[ext_resource type="Resource" uid="uid://dys2rwmeebl6o" path="res://resources/stuff/canvas.tres" id="4_1o1mr"]
+[ext_resource type="Script" uid="uid://bgsfrx2iewkdg" path="res://data/recipe.gd" id="5_jm8an"]
+
+[resource]
+script = ExtResource("5_jm8an")
+name = "Canvas"
+recipe_id = "camp_canvas"
+input = Dictionary[ExtResource("2_i021e"), int]({
+ExtResource("3_dvw0j"): 1
+})
+output = Dictionary[ExtResource("2_i021e"), int]({
+ExtResource("4_1o1mr"): 1
+})
+metadata/_custom_type_script = "uid://bgsfrx2iewkdg"

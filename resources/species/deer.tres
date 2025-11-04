@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="Species" load_steps=5 format=3 uid="uid://beelgjm6scvpj"]
+
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="1_ebi8y"]
+[ext_resource type="Resource" uid="uid://bmws1mlrenym4" path="res://resources/stuff/meat.tres" id="2_xrimo"]
+[ext_resource type="Resource" uid="uid://wi743x1twlm7" path="res://resources/stuff/pelt.tres" id="3_xrimo"]
+[ext_resource type="Script" uid="uid://cql7qljr6m0eh" path="res://data/species.gd" id="3_y8b2j"]
+
+[resource]
+script = ExtResource("3_y8b2j")
+name = "Deer"
+kind = 1
+diet = 2
+habitat = Array[int]([0, 3])
+kill_produce = Dictionary[ExtResource("1_ebi8y"), float]({
+ExtResource("2_xrimo"): 2.0,
+ExtResource("3_xrimo"): 2.0
+})
+pop_factor = 1000.0
+offense = 3.0
+defense = 2.0
+speed = 4.0
+domestic_difficulty = 30.0
+rarity = 80.0
+steed = true
+game = true
+metadata/_custom_type_script = "uid://cql7qljr6m0eh"

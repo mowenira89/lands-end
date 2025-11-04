@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="Recipe" load_steps=5 format=3 uid="uid://ljoofb1drrs"]
+
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="2_6ts07"]
+[ext_resource type="Resource" uid="uid://isphdm3gy3r1" path="res://resources/stuff/simple_clothing.tres" id="3_2vpx2"]
+[ext_resource type="Resource" uid="uid://b40qn7gp8wf0a" path="res://resources/stuff/cloth.tres" id="3_6ts07"]
+[ext_resource type="Script" uid="uid://bgsfrx2iewkdg" path="res://data/recipe.gd" id="4_gw5y4"]
+
+[resource]
+script = ExtResource("4_gw5y4")
+name = "Simple Clothing (Wool)"
+recipe_id = "textile_simple_clothing_wool"
+input = Dictionary[ExtResource("2_6ts07"), int]({
+ExtResource("3_6ts07"): 1
+})
+output = Dictionary[ExtResource("2_6ts07"), int]({
+ExtResource("3_2vpx2"): 2
+})
+unlocked = true
+exp_to = Array[String](["Tailoring"])
+exp_value = 2.0
+metadata/_custom_type_script = "uid://bgsfrx2iewkdg"

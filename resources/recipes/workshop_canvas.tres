@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Recipe" load_steps=5 format=3 uid="uid://bvvc5de5its7t"]
+
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="2_8osol"]
+[ext_resource type="Resource" uid="uid://bcpxofaciwmwc" path="res://resources/stuff/fiber.tres" id="3_8chuq"]
+[ext_resource type="Resource" uid="uid://dys2rwmeebl6o" path="res://resources/stuff/canvas.tres" id="4_duilh"]
+[ext_resource type="Script" uid="uid://bgsfrx2iewkdg" path="res://data/recipe.gd" id="5_tjnyt"]
+
+[resource]
+script = ExtResource("5_tjnyt")
+name = "Canvas"
+recipe_id = "workshop_canvas"
+input = Dictionary[ExtResource("2_8osol"), int]({
+ExtResource("3_8chuq"): 1
+})
+output = Dictionary[ExtResource("2_8osol"), int]({
+ExtResource("4_duilh"): 2
+})
+metadata/_custom_type_script = "uid://bgsfrx2iewkdg"

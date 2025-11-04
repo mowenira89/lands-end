@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="Building" load_steps=33 format=3 uid="uid://cp5c7257gn68s"]
+
+[ext_resource type="Script" uid="uid://cql7qljr6m0eh" path="res://data/species.gd" id="1_fg20y"]
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="2_ibh8w"]
+[ext_resource type="Script" uid="uid://ccm2i36mug8s5" path="res://data/condition.gd" id="3_8qb5q"]
+[ext_resource type="Script" uid="uid://dsmkj4ogocjsc" path="res://data/buff.gd" id="3_a2jwn"]
+[ext_resource type="Resource" uid="uid://b0mawr070wm1f" path="res://resources/stuff/lumber.tres" id="4_ibh8w"]
+[ext_resource type="Script" uid="uid://c7267ldl7rrh7" path="res://data/district.gd" id="5_cvtry"]
+[ext_resource type="Resource" uid="uid://d0m4h2tsxvfuw" path="res://resources/stuff/rope.tres" id="5_ibh8w"]
+[ext_resource type="Texture2D" uid="uid://caf50nf1uvxfw" path="res://images/buildings/workshop.png" id="6_7mo2r"]
+[ext_resource type="Script" uid="uid://53v6nxik0p28" path="res://data/level_up_slate.gd" id="7_h52cf"]
+[ext_resource type="Script" uid="uid://bgsfrx2iewkdg" path="res://data/recipe.gd" id="8_xio7e"]
+[ext_resource type="Script" uid="uid://cydsc3td64w0o" path="res://data/building.gd" id="9_t8nqv"]
+[ext_resource type="Resource" uid="uid://c7ndtp8i5lp2y" path="res://resources/recipes/workshop_rope.tres" id="12_ml76w"]
+[ext_resource type="Resource" uid="uid://2ed63b1vxk2r" path="res://resources/recipes/workshop_wheel.tres" id="13_rx2il"]
+[ext_resource type="Resource" uid="uid://bgu6x2s0lvuo6" path="res://resources/recipes/workshop_barrel.tres" id="14_epoo5"]
+[ext_resource type="Resource" uid="uid://lb0tksxum3pl" path="res://resources/recipes/workshop_cart.tres" id="15_patk3"]
+[ext_resource type="Resource" uid="uid://bto37t1ljosgh" path="res://resources/recipes/workshop_bricks.tres" id="16_y5c03"]
+[ext_resource type="Resource" uid="uid://bvvc5de5its7t" path="res://resources/recipes/workshop_canvas.tres" id="17_tqnrp"]
+[ext_resource type="Resource" uid="uid://b1c3gwhi0px8m" path="res://resources/recipes/workshop_amphora.tres" id="18_3sn7d"]
+[ext_resource type="Resource" uid="uid://cwx4n6yusc5kk" path="res://resources/recipes/workshop_chariot.tres" id="19_f21d4"]
+[ext_resource type="Resource" uid="uid://iou4a10bvu0u" path="res://resources/recipes/workshop_cut_stone.tres" id="20_flhvd"]
+[ext_resource type="Resource" uid="uid://b60n2ucniq81r" path="res://resources/recipes/workshop_wood_carving.tres" id="21_dhhoo"]
+[ext_resource type="Resource" uid="uid://r64pv4toupal" path="res://resources/recipes/workshop_ivory_carving.tres" id="22_65pmr"]
+[ext_resource type="Resource" uid="uid://c87jli80da01k" path="res://resources/recipes/workshop_stone_carving.tres" id="23_niwjf"]
+[ext_resource type="Resource" uid="uid://dlyaa4qc0itf" path="res://resources/buildings/mason.tres" id="24_flhvd"]
+[ext_resource type="Resource" uid="uid://1uu8v1qbv3sd" path="res://resources/buildings/bakery.tres" id="25_dhhoo"]
+[ext_resource type="Resource" uid="uid://clr5wctlj5xre" path="res://resources/buildings/tannery.tres" id="26_65pmr"]
+[ext_resource type="Resource" uid="uid://drohs5q1wg21u" path="res://resources/buildings/smeltery.tres" id="27_niwjf"]
+[ext_resource type="Resource" uid="uid://bj1sf65nj1ls4" path="res://resources/buildings/windmill.tres" id="28_81rvl"]
+[ext_resource type="Resource" uid="uid://o86j680vnqwp" path="res://resources/buildings/blacksmith.tres" id="29_l2uh0"]
+[ext_resource type="Resource" uid="uid://dmotmui014scv" path="res://resources/buildings/water_wheel.tres" id="30_8x477"]
+[ext_resource type="Resource" uid="uid://b14dvje1kiwvm" path="res://resources/buildings/workshop_pottery.tres" id="31_4h7ou"]
+[ext_resource type="Resource" uid="uid://xxmfj0efya6t" path="res://resources/buildings/workshop_textile.tres" id="32_i052c"]
+
+[resource]
+script = ExtResource("9_t8nqv")
+image = ExtResource("6_7mo2r")
+name = "Workshop"
+building_type = 2
+desc = "A building for basic crafting."
+construction_cost = Dictionary[ExtResource("2_ibh8w"), int]({
+ExtResource("4_ibh8w"): 25,
+ExtResource("5_ibh8w"): 10
+})
+recipes = Array[ExtResource("8_xio7e")]([ExtResource("12_ml76w"), ExtResource("13_rx2il"), ExtResource("14_epoo5"), ExtResource("15_patk3"), ExtResource("16_y5c03"), ExtResource("17_tqnrp"), ExtResource("18_3sn7d"), ExtResource("19_f21d4"), ExtResource("20_flhvd"), ExtResource("21_dhhoo"), ExtResource("22_65pmr"), ExtResource("23_niwjf")])
+production_slots = 3
+upgrade_buildings = Array[ExtResource("9_t8nqv")]([ExtResource("24_flhvd"), ExtResource("25_dhhoo"), ExtResource("26_65pmr"), ExtResource("27_niwjf"), ExtResource("28_81rvl"), ExtResource("29_l2uh0"), ExtResource("30_8x477"), ExtResource("31_4h7ou"), ExtResource("32_i052c")])
+metadata/_custom_type_script = "uid://cydsc3td64w0o"

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Crop" load_steps=4 format=3 uid="uid://cyrkebdryueuw"]
+
+[ext_resource type="Resource" uid="uid://8k85rtlq0uo1" path="res://resources/stuff/beet.tres" id="1_tnsvc"]
+[ext_resource type="Script" uid="uid://df0ubl3ed2kks" path="res://data/crop.gd" id="2_mafxh"]
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="3_mu2wq"]
+
+[resource]
+script = ExtResource("2_mafxh")
+name = "Beetroot"
+produce = ExtResource("1_tnsvc")
+water_need = 2.0
+harvest_months = Array[int]([0, 1])
+metadata/_custom_type_script = "uid://df0ubl3ed2kks"

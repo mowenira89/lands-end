@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Stuff" load_steps=3 format=3 uid="uid://cua28dmxkxqb5"]
+
+[ext_resource type="Script" uid="uid://sv35y3uxi1d4" path="res://data/research.gd" id="1_n2xth"]
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="2_7lt6u"]
+
+[resource]
+script = ExtResource("2_7lt6u")
+name = "Wooden Sculpture"
+qualities = Dictionary[int, float]({
+5: 2.0
+})
+value = 25.0
+metadata/_custom_type_script = "uid://1guolnr2part"

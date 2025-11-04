@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="Recipe" load_steps=5 format=3 uid="uid://djchew3nw4gln"]
+
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="2_nrbna"]
+[ext_resource type="Resource" uid="uid://wi743x1twlm7" path="res://resources/stuff/leather.tres" id="3_4rcmx"]
+[ext_resource type="Resource" uid="uid://xsk8hlcxht4k" path="res://resources/stuff/leather_clothing.tres" id="4_0hmva"]
+[ext_resource type="Script" uid="uid://bgsfrx2iewkdg" path="res://data/recipe.gd" id="5_hxe4n"]
+
+[resource]
+script = ExtResource("5_hxe4n")
+name = "Leather Clothing"
+recipe_id = "textile_leather_clothing"
+input = Dictionary[ExtResource("2_nrbna"), int]({
+ExtResource("3_4rcmx"): 1
+})
+output = Dictionary[ExtResource("2_nrbna"), int]({
+ExtResource("4_0hmva"): 2
+})
+exp_value = 2.0
+metadata/_custom_type_script = "uid://bgsfrx2iewkdg"

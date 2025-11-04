@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="Recipe" load_steps=5 format=3 uid="uid://bc1ayw8vxmlhr"]
+
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="2_d7ywi"]
+[ext_resource type="Resource" uid="uid://uqynskwhoroq" path="res://resources/stuff/grain.tres" id="3_fa7my"]
+[ext_resource type="Resource" uid="uid://40yrs1xo8h0e" path="res://resources/stuff/stew.tres" id="4_n0sch"]
+[ext_resource type="Script" uid="uid://bgsfrx2iewkdg" path="res://data/recipe.gd" id="5_2kbvo"]
+
+[resource]
+script = ExtResource("5_2kbvo")
+name = "Stew"
+recipe_id = "camp_stew"
+input = Dictionary[ExtResource("2_d7ywi"), int]({
+ExtResource("3_fa7my"): 1
+})
+output = Dictionary[ExtResource("2_d7ywi"), int]({
+ExtResource("4_n0sch"): 2
+})
+unlocked = true
+exp_to = Array[String](["Cookhouse"])
+exp_value = 1.0
+metadata/_custom_type_script = "uid://bgsfrx2iewkdg"

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Research" load_steps=6 format=3 uid="uid://buhhxmnaq4ryy"]
+
+[ext_resource type="Script" uid="uid://cyp0jn8aqx8c3" path="res://data/events/effect.gd" id="1_22lxp"]
+[ext_resource type="Script" uid="uid://sv35y3uxi1d4" path="res://data/research.gd" id="2_uwvxm"]
+[ext_resource type="Script" uid="uid://cydsc3td64w0o" path="res://data/building.gd" id="3_0gmv8"]
+[ext_resource type="Resource" uid="uid://dmotmui014scv" path="res://resources/buildings/water_wheel.tres" id="4_nj6ow"]
+[ext_resource type="Script" uid="uid://bgsfrx2iewkdg" path="res://data/recipe.gd" id="5_so4di"]
+
+[resource]
+script = ExtResource("2_uwvxm")
+name = "Water Wheel"
+CLASS = 3
+unlocked_buildings = Array[ExtResource("3_0gmv8")]([ExtResource("4_nj6ow")])
+exp_to_unlock = 50.0
+difficulty = 70.0
+message = "Your followers have figured out how to construct a water wheel!"
+metadata/_custom_type_script = "uid://sv35y3uxi1d4"

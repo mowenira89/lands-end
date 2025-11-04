@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Research" load_steps=3 format=3 uid="uid://c6sfywh220kuf"]
+
+[ext_resource type="Script" uid="uid://cyp0jn8aqx8c3" path="res://data/events/effect.gd" id="1_cdn7m"]
+[ext_resource type="Script" uid="uid://sv35y3uxi1d4" path="res://data/research.gd" id="2_0m8o6"]
+
+[resource]
+script = ExtResource("2_0m8o6")
+name = "Fishery"
+CLASS = 3
+unlocked_buildings = Array[String](["Fishery"])
+exp_to_unlock = 10.0
+difficulty = 20.0
+message = "Your followers have become adept fishers. Why not build a fishery?"
+metadata/_custom_type_script = "uid://sv35y3uxi1d4"

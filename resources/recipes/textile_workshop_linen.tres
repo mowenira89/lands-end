@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="Recipe" load_steps=6 format=3 uid="uid://d8nglkangfjc"]
+
+[ext_resource type="Script" uid="uid://sv35y3uxi1d4" path="res://data/research.gd" id="1_tuw2i"]
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="2_ohvuu"]
+[ext_resource type="Resource" uid="uid://dcujr23bhe80" path="res://resources/stuff/flax.tres" id="3_gf4ap"]
+[ext_resource type="Resource" uid="uid://mid20x8cwxko" path="res://resources/stuff/linen.tres" id="4_jmrga"]
+[ext_resource type="Script" uid="uid://bgsfrx2iewkdg" path="res://data/recipe.gd" id="5_uqx24"]
+
+[resource]
+script = ExtResource("5_uqx24")
+name = "Linen"
+recipe_id = "textile_workshop_linen"
+input = Dictionary[ExtResource("2_ohvuu"), int]({
+ExtResource("3_gf4ap"): 1
+})
+output = Dictionary[ExtResource("2_ohvuu"), int]({
+ExtResource("4_jmrga"): 1
+})
+unlocked = true
+metadata/_custom_type_script = "uid://bgsfrx2iewkdg"

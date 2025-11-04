@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="Recipe" load_steps=5 format=3 uid="uid://c6nue81dg580g"]
+
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="2_v2mn7"]
+[ext_resource type="Resource" uid="uid://ci7xc07dpcpek" path="res://resources/stuff/wood.tres" id="3_6kstd"]
+[ext_resource type="Resource" uid="uid://b0mawr070wm1f" path="res://resources/stuff/lumber.tres" id="4_tknc0"]
+[ext_resource type="Script" uid="uid://bgsfrx2iewkdg" path="res://data/recipe.gd" id="5_o3s6h"]
+
+[resource]
+script = ExtResource("5_o3s6h")
+name = "Lumber"
+recipe_id = "lumber_mill_lumber"
+input = Dictionary[ExtResource("2_v2mn7"), int]({
+ExtResource("3_6kstd"): 1
+})
+output = Dictionary[ExtResource("2_v2mn7"), int]({
+ExtResource("4_tknc0"): 3
+})
+unlocked = true
+exp_to = Array[String](["Carpentry"])
+metadata/_custom_type_script = "uid://bgsfrx2iewkdg"

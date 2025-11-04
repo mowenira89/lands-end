@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="Person" load_steps=9 format=3 uid="uid://ct5apgfe4w4ll"]
+
+[ext_resource type="Script" uid="uid://dsmkj4ogocjsc" path="res://data/buff.gd" id="1_0fch0"]
+[ext_resource type="Script" uid="uid://df0ubl3ed2kks" path="res://data/crop.gd" id="2_lg22n"]
+[ext_resource type="Resource" uid="uid://d3xe8b8fkdpra" path="res://resources/crops/ube.tres" id="3_cnm2y"]
+[ext_resource type="Resource" uid="uid://5buk7jj2ufrc" path="res://resources/crops/potato.tres" id="4_fm3b0"]
+[ext_resource type="Script" uid="uid://kgv06dtut625" path="res://data/buffs/crop_growth_buff.gd" id="5_7qx06"]
+[ext_resource type="Script" uid="uid://gbrjpbykuvv" path="res://data/person.gd" id="6_yfaw8"]
+
+[sub_resource type="Resource" id="Resource_n3rrv"]
+script = ExtResource("5_7qx06")
+amount = 0.2
+crop = Array[ExtResource("2_lg22n")]([ExtResource("3_cnm2y"), ExtResource("4_fm3b0")])
+metadata/_custom_type_script = "uid://kgv06dtut625"
+
+[sub_resource type="Resource" id="Resource_kem8o"]
+script = ExtResource("5_7qx06")
+amount = 0.5
+crop = Array[ExtResource("2_lg22n")]([ExtResource("4_fm3b0"), ExtResource("3_cnm2y")])
+metadata/_custom_type_script = "uid://kgv06dtut625"
+
+[resource]
+script = ExtResource("6_yfaw8")
+title = "Potato Digger"
+CLASS = 3
+description = "Increases growth of potatos and ube. "
+offense = 1.0
+defense = 2.0
+speed = 3.0
+boss_buffs = Array[ExtResource("1_0fch0")]([SubResource("Resource_n3rrv")])
+duke_buffs = Array[ExtResource("1_0fch0")]([SubResource("Resource_kem8o")])
+level = 1
+metadata/_custom_type_script = "uid://gbrjpbykuvv"

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="Recipe" load_steps=6 format=3 uid="uid://d0dbjs41loy3q"]
+
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="1_1r3dn"]
+[ext_resource type="Resource" uid="uid://ci7xc07dpcpek" path="res://resources/stuff/wood.tres" id="2_72v0k"]
+[ext_resource type="Resource" uid="uid://c4wf5wjed8mso" path="res://resources/stuff/stone.tres" id="3_hoofh"]
+[ext_resource type="Resource" uid="uid://5gwbnhuqxuq5" path="res://resources/stuff/stone_spear.tres" id="4_0gl4r"]
+[ext_resource type="Script" uid="uid://bgsfrx2iewkdg" path="res://data/recipe.gd" id="5_3wej1"]
+
+[resource]
+script = ExtResource("5_3wej1")
+name = "Stone Spear"
+recipe_id = "camp_stone_spear"
+input = Dictionary[ExtResource("1_1r3dn"), int]({
+ExtResource("2_72v0k"): 1,
+ExtResource("3_hoofh"): 1
+})
+output = Dictionary[ExtResource("1_1r3dn"), int]({
+ExtResource("4_0gl4r"): 1
+})
+unlocked = true
+exp_to = Array[String](["Basic Training", "Armory"])
+metadata/_custom_type_script = "uid://bgsfrx2iewkdg"

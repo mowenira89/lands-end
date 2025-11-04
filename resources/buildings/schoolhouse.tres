@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="Building" load_steps=10 format=3 uid="uid://u7hy7j6bybtk"]
+
+[ext_resource type="Script" uid="uid://cql7qljr6m0eh" path="res://data/species.gd" id="1_hygre"]
+[ext_resource type="Script" uid="uid://dsmkj4ogocjsc" path="res://data/buff.gd" id="2_yvrye"]
+[ext_resource type="Script" uid="uid://ccm2i36mug8s5" path="res://data/condition.gd" id="3_jqnib"]
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="4_h3nt6"]
+[ext_resource type="Resource" uid="uid://b0mawr070wm1f" path="res://resources/stuff/lumber.tres" id="5_nokwt"]
+[ext_resource type="Script" uid="uid://c7267ldl7rrh7" path="res://data/district.gd" id="6_isd4y"]
+[ext_resource type="Script" uid="uid://cydsc3td64w0o" path="res://data/building.gd" id="7_jqv5s"]
+[ext_resource type="Script" uid="uid://53v6nxik0p28" path="res://data/level_up_slate.gd" id="8_w4bdu"]
+[ext_resource type="Script" uid="uid://bgsfrx2iewkdg" path="res://data/recipe.gd" id="9_2j75d"]
+
+[resource]
+script = ExtResource("7_jqv5s")
+name = "Schoolhouse"
+building_type = 3
+desc = "A place of learning where artists, soldiers, and monks are born."
+construction_cost = Dictionary[ExtResource("4_h3nt6"), int]({
+ExtResource("5_nokwt"): 25
+})
+production_slots = 1
+construction_level = 2.0
+metadata/_custom_type_script = "uid://cydsc3td64w0o"

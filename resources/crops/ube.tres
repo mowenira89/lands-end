@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Crop" load_steps=4 format=3 uid="uid://d3xe8b8fkdpra"]
+
+[ext_resource type="Resource" uid="uid://clk03cwyb375j" path="res://resources/stuff/ube.tres" id="1_sfor2"]
+[ext_resource type="Script" uid="uid://df0ubl3ed2kks" path="res://data/crop.gd" id="2_dkju5"]
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="3_coj1i"]
+
+[resource]
+script = ExtResource("2_dkju5")
+name = "Ube"
+produce = ExtResource("1_sfor2")
+water_need = 6.0
+harvest_months = Array[int]([0, 1])
+crop_level = 2
+metadata/_custom_type_script = "uid://df0ubl3ed2kks"

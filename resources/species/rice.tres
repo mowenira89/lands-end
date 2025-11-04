@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Species" load_steps=3 format=3 uid="uid://co1qqw5gywltr"]
+
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="1_3gb2y"]
+[ext_resource type="Script" uid="uid://cql7qljr6m0eh" path="res://data/species.gd" id="2_x6dc7"]
+
+[resource]
+script = ExtResource("2_x6dc7")
+name = "Rice"
+kind = 9
+diet = 4
+habitat = Array[int]([2])
+metadata/_custom_type_script = "uid://cql7qljr6m0eh"

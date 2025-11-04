@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Research" load_steps=3 format=3 uid="uid://cl2k0o4v3q4wq"]
+
+[ext_resource type="Script" uid="uid://dsmkj4ogocjsc" path="res://data/buff.gd" id="1_5bigw"]
+[ext_resource type="Script" uid="uid://sv35y3uxi1d4" path="res://data/research.gd" id="2_c0e63"]
+
+[resource]
+script = ExtResource("2_c0e63")
+name = "Long Range Hunting"
+CLASS = 3
+exp_to_unlock = 25.0
+difficulty = 80.0
+message = "Your followers are experienced hunters. They can now search the whole territory for resources and game."
+metadata/_custom_type_script = "uid://sv35y3uxi1d4"

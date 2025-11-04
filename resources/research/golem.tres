@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Research" load_steps=7 format=3 uid="uid://chii1au3pad3k"]
+
+[ext_resource type="Script" uid="uid://cyp0jn8aqx8c3" path="res://data/events/effect.gd" id="1_xmdyl"]
+[ext_resource type="Script" uid="uid://sv35y3uxi1d4" path="res://data/research.gd" id="2_q2igt"]
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="3_xu860"]
+[ext_resource type="Resource" uid="uid://4dmfouv5lb7u" path="res://resources/stuff/cut_stone.tres" id="4_6jjo0"]
+[ext_resource type="Script" uid="uid://cydsc3td64w0o" path="res://data/building.gd" id="5_qjblg"]
+[ext_resource type="Script" uid="uid://bgsfrx2iewkdg" path="res://data/recipe.gd" id="6_kfl2u"]
+
+[resource]
+script = ExtResource("2_q2igt")
+name = "Golem"
+related_items = Array[ExtResource("3_xu860")]([ExtResource("4_6jjo0")])
+metadata/_custom_type_script = "uid://sv35y3uxi1d4"

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Research" load_steps=6 format=3 uid="uid://dpxgqginksps"]
+
+[ext_resource type="Script" uid="uid://cyp0jn8aqx8c3" path="res://data/events/effect.gd" id="1_lb1ef"]
+[ext_resource type="Script" uid="uid://sv35y3uxi1d4" path="res://data/research.gd" id="2_vd4rq"]
+[ext_resource type="Script" uid="uid://cydsc3td64w0o" path="res://data/building.gd" id="5_8tpuj"]
+[ext_resource type="Resource" uid="uid://cp5c7257gn68s" path="res://resources/buildings/workshop.tres" id="6_abitl"]
+[ext_resource type="Script" uid="uid://bgsfrx2iewkdg" path="res://data/recipe.gd" id="7_we3gu"]
+
+[resource]
+script = ExtResource("2_vd4rq")
+name = "Workshop"
+CLASS = 3
+unlocked_buildings = Array[ExtResource("5_8tpuj")]([ExtResource("6_abitl")])
+exp_to_unlock = 10.0
+difficulty = 20.0
+message = "A place to work? Sounds like a great idea!"
+metadata/_custom_type_script = "uid://sv35y3uxi1d4"

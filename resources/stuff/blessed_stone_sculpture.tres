@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Stuff" load_steps=3 format=3 uid="uid://daac640ew17gi"]
+
+[ext_resource type="Script" uid="uid://sv35y3uxi1d4" path="res://data/research.gd" id="1_avuom"]
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="2_476ub"]
+
+[resource]
+script = ExtResource("2_476ub")
+name = "Blessed Stone Sculpture"
+qualities = Dictionary[int, float]({
+5: 6.0,
+8: 4.0
+})
+value = 45.0
+metadata/_custom_type_script = "uid://1guolnr2part"

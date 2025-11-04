@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="Species" load_steps=5 format=3 uid="uid://dh3qmojuglngb"]
+
+[ext_resource type="Resource" uid="uid://5buk7jj2ufrc" path="res://resources/crops/potato.tres" id="1_fdwwc"]
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="2_q80rt"]
+[ext_resource type="Resource" uid="uid://cyhmo4xeeojp" path="res://resources/stuff/potato.tres" id="3_sjt2w"]
+[ext_resource type="Script" uid="uid://cql7qljr6m0eh" path="res://data/species.gd" id="4_hy1l3"]
+
+[resource]
+script = ExtResource("4_hy1l3")
+name = "Potato"
+kind = 9
+diet = 4
+habitat = Array[int]([0, 1, 4, 3])
+kill_produce = Dictionary[ExtResource("2_q80rt"), float]({
+ExtResource("3_sjt2w"): 1.0
+})
+pop_factor = 1000.0
+rarity = 90.0
+crop = ExtResource("1_fdwwc")
+metadata/_custom_type_script = "uid://cql7qljr6m0eh"

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="Recipe" load_steps=5 format=3 uid="uid://ciiwmyaqoqvg1"]
+
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="1_b6118"]
+[ext_resource type="Resource" uid="uid://djslfx6qogxxu" path="res://resources/stuff/fish.tres" id="2_y518f"]
+[ext_resource type="Resource" uid="uid://c77o2xj227of1" path="res://resources/stuff/smoked_fish.tres" id="3_svvdp"]
+[ext_resource type="Script" uid="uid://bgsfrx2iewkdg" path="res://data/recipe.gd" id="4_87j2g"]
+
+[resource]
+script = ExtResource("4_87j2g")
+name = "Smoked Fish"
+recipe_id = "fishery_smoked_fish"
+turns = 2
+input = Dictionary[ExtResource("1_b6118"), int]({
+ExtResource("2_y518f"): 1
+})
+output = Dictionary[ExtResource("1_b6118"), int]({
+ExtResource("3_svvdp"): 1
+})
+unlocked = true
+exp_to = Array[String](["Cookhouse"])
+metadata/_custom_type_script = "uid://bgsfrx2iewkdg"

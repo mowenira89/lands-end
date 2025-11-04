@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="Recipe" load_steps=6 format=3 uid="uid://dudoxkwwjatlp"]
+
+[ext_resource type="Script" uid="uid://sv35y3uxi1d4" path="res://data/research.gd" id="1_n4ik6"]
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="2_8cmt0"]
+[ext_resource type="Resource" uid="uid://kbylk1n5pq6q" path="res://resources/stuff/iron_ingot.tres" id="3_ntkjw"]
+[ext_resource type="Resource" uid="uid://bsno45xld8b0o" path="res://resources/stuff/iron_armor.tres" id="4_i13tj"]
+[ext_resource type="Script" uid="uid://bgsfrx2iewkdg" path="res://data/recipe.gd" id="5_uos1j"]
+
+[resource]
+script = ExtResource("5_uos1j")
+name = "Iron Armor"
+recipe_id = "armorer_iron_armor"
+input = Dictionary[ExtResource("2_8cmt0"), int]({
+ExtResource("3_ntkjw"): 1
+})
+output = Dictionary[ExtResource("2_8cmt0"), int]({
+ExtResource("4_i13tj"): 1
+})
+metadata/_custom_type_script = "uid://bgsfrx2iewkdg"

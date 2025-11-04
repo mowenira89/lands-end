@@ -1,0 +1,54 @@
+[gd_scene load_steps=5 format=3 uid="uid://b5xheqpxi1tyl"]
+
+[ext_resource type="Script" uid="uid://nu34mhg7wdy0" path="res://menus/stockpile/stockpile_stuff_icon.gd" id="1_bk5y3"]
+[ext_resource type="Texture2D" uid="uid://drhu2psm8vtvy" path="res://icon.svg" id="2_inbld"]
+[ext_resource type="Texture2D" uid="uid://5eaieihyd24h" path="res://menus/stockpile/edible.png" id="3_tlcv5"]
+[ext_resource type="Texture2D" uid="uid://hh7jaavj7lwq" path="res://menus/stockpile/restrict.png" id="4_ng4jx"]
+
+[node name="Stuff" type="Control"]
+custom_minimum_size = Vector2(58, 40)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 57.0
+offset_bottom = 40.0
+script = ExtResource("1_bk5y3")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TextureButton" type="TextureButton" parent="HBoxContainer"]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture_normal = ExtResource("2_inbld")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Edible" type="TextureRect" parent="HBoxContainer/TextureButton"]
+visible = false
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("3_tlcv5")
+
+[node name="Restricted" type="TextureRect" parent="HBoxContainer/TextureButton"]
+visible = false
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("4_ng4jx")
+
+[node name="Label" type="Label" parent="HBoxContainer"]
+layout_mode = 2
+text = "1"
+
+[node name="Back" type="Button" parent="HBoxContainer"]
+visible = false
+layout_mode = 2
+text = "<"
+
+[node name="Forth" type="Button" parent="HBoxContainer"]
+visible = false
+layout_mode = 2
+text = ">"

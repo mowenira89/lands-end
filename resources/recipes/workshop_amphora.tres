@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Recipe" load_steps=5 format=3 uid="uid://b1c3gwhi0px8m"]
+
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="1_q8b2g"]
+[ext_resource type="Resource" uid="uid://dkl8x3i4ujdmh" path="res://resources/stuff/clay.tres" id="2_8l7qh"]
+[ext_resource type="Resource" uid="uid://dv8q58jgemvnr" path="res://resources/stuff/amphora.tres" id="3_sdaxd"]
+[ext_resource type="Script" uid="uid://bgsfrx2iewkdg" path="res://data/recipe.gd" id="4_h01w2"]
+
+[resource]
+script = ExtResource("4_h01w2")
+name = "Amphora"
+recipe_id = "workshop_amphora"
+input = Dictionary[ExtResource("1_q8b2g"), int]({
+ExtResource("2_8l7qh"): 1
+})
+output = Dictionary[ExtResource("1_q8b2g"), int]({
+ExtResource("3_sdaxd"): 2
+})
+metadata/_custom_type_script = "uid://bgsfrx2iewkdg"

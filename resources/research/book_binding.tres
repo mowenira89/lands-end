@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Research" load_steps=5 format=3 uid="uid://bcp4nibtk8fnp"]
+
+[ext_resource type="Script" uid="uid://cyp0jn8aqx8c3" path="res://data/events/effect.gd" id="1_3a7om"]
+[ext_resource type="Script" uid="uid://sv35y3uxi1d4" path="res://data/research.gd" id="2_82mrx"]
+[ext_resource type="Script" uid="uid://cydsc3td64w0o" path="res://data/building.gd" id="4_jjjlu"]
+[ext_resource type="Script" uid="uid://bgsfrx2iewkdg" path="res://data/recipe.gd" id="5_o8uy5"]
+
+[resource]
+script = ExtResource("2_82mrx")
+name = "Book Binding"
+exp_to_unlock = 30.0
+difficulty = 40.0
+metadata/_custom_type_script = "uid://sv35y3uxi1d4"

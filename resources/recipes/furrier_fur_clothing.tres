@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="Recipe" load_steps=6 format=3 uid="uid://binx84nqp1tr1"]
+
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="1_qhpf6"]
+[ext_resource type="Resource" uid="uid://wi743x1twlm7" path="res://resources/stuff/pelt.tres" id="2_3vvop"]
+[ext_resource type="Resource" uid="uid://b40qn7gp8wf0a" path="res://resources/stuff/cloth.tres" id="3_kcjwd"]
+[ext_resource type="Resource" uid="uid://dt37f3qtujtq8" path="res://resources/stuff/fur_clothing.tres" id="4_36q6e"]
+[ext_resource type="Script" uid="uid://bgsfrx2iewkdg" path="res://data/recipe.gd" id="5_w6ucj"]
+
+[resource]
+script = ExtResource("5_w6ucj")
+name = "Fur Clothing"
+recipe_id = "furrier_fur_clothing"
+input = Dictionary[ExtResource("1_qhpf6"), int]({
+ExtResource("2_3vvop"): 1,
+ExtResource("3_kcjwd"): 1
+})
+output = Dictionary[ExtResource("1_qhpf6"), int]({
+ExtResource("4_36q6e"): 1
+})
+unlocked = true
+metadata/_custom_type_script = "uid://bgsfrx2iewkdg"

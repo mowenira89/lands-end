@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="Species" load_steps=4 format=3 uid="uid://be4l1ccgknc6j"]
+
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="1_fuji8"]
+[ext_resource type="Resource" uid="uid://bmws1mlrenym4" path="res://resources/stuff/meat.tres" id="2_f6bxy"]
+[ext_resource type="Script" uid="uid://cql7qljr6m0eh" path="res://data/species.gd" id="3_f2878"]
+
+[resource]
+script = ExtResource("3_f2878")
+name = "Snake"
+kind = 3
+diet = 1
+habitat = Array[int]([1])
+kill_produce = Dictionary[ExtResource("1_fuji8"), float]({
+ExtResource("2_f6bxy"): 1.0
+})
+pop_factor = 200.0
+offense = 2.0
+defense = 1.0
+speed = 4.0
+domestic_difficulty = 50.0
+rarity = 50.0
+game = true
+metadata/_custom_type_script = "uid://cql7qljr6m0eh"

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="Recipe" load_steps=5 format=3 uid="uid://bfwgwlmuuias1"]
+
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="1_qnewy"]
+[ext_resource type="Resource" uid="uid://cartd7m0jlhcu" path="res://resources/stuff/flour.tres" id="2_0kl5d"]
+[ext_resource type="Resource" uid="uid://2q7jmflo6yv8" path="res://resources/stuff/bread.tres" id="3_c3fnu"]
+[ext_resource type="Script" uid="uid://bgsfrx2iewkdg" path="res://data/recipe.gd" id="4_o88ik"]
+
+[resource]
+script = ExtResource("4_o88ik")
+name = "Bread"
+recipe_id = "camp_bread"
+input = Dictionary[ExtResource("1_qnewy"), int]({
+ExtResource("2_0kl5d"): 1
+})
+output = Dictionary[ExtResource("1_qnewy"), int]({
+ExtResource("3_c3fnu"): 1
+})
+exp_to = Array[String](["Bakery"])
+metadata/_custom_type_script = "uid://bgsfrx2iewkdg"

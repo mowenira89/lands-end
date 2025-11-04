@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="Recipe" load_steps=6 format=3 uid="uid://cv4iwme4flost"]
+
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="1_pr433"]
+[ext_resource type="Resource" uid="uid://bmws1mlrenym4" path="res://resources/stuff/meat.tres" id="2_up2a5"]
+[ext_resource type="Resource" uid="uid://uqynskwhoroq" path="res://resources/stuff/grain.tres" id="3_uiuao"]
+[ext_resource type="Resource" uid="uid://40yrs1xo8h0e" path="res://resources/stuff/stew.tres" id="4_eebvj"]
+[ext_resource type="Script" uid="uid://bgsfrx2iewkdg" path="res://data/recipe.gd" id="5_o3ysi"]
+
+[resource]
+script = ExtResource("5_o3ysi")
+name = "Stew"
+recipe_id = "cookhouse_stew"
+input = Dictionary[ExtResource("1_pr433"), int]({
+ExtResource("2_up2a5"): 1,
+ExtResource("3_uiuao"): 1
+})
+output = Dictionary[ExtResource("1_pr433"), int]({
+ExtResource("4_eebvj"): 3
+})
+unlocked = true
+metadata/_custom_type_script = "uid://bgsfrx2iewkdg"

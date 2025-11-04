@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="Recipe" load_steps=5 format=3 uid="uid://d2f0kw330585f"]
+
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="2_xyujc"]
+[ext_resource type="Resource" uid="uid://uqynskwhoroq" path="res://resources/stuff/grain.tres" id="3_if8m5"]
+[ext_resource type="Resource" uid="uid://mdj405sn46o8" path="res://resources/stuff/gruel.tres" id="4_lljkk"]
+[ext_resource type="Script" uid="uid://bgsfrx2iewkdg" path="res://data/recipe.gd" id="5_vwan8"]
+
+[resource]
+script = ExtResource("5_vwan8")
+name = "Gruel"
+recipe_id = "camp_gruel"
+input = Dictionary[ExtResource("2_xyujc"), int]({
+ExtResource("3_if8m5"): 1
+})
+output = Dictionary[ExtResource("2_xyujc"), int]({
+ExtResource("4_lljkk"): 2
+})
+unlocked = true
+exp_to = Array[String](["Cookhouse"])
+exp_value = 1.0
+metadata/_custom_type_script = "uid://bgsfrx2iewkdg"

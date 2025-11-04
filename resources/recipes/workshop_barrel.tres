@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="Recipe" load_steps=5 format=3 uid="uid://bgu6x2s0lvuo6"]
+
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="1_0n5h5"]
+[ext_resource type="Resource" uid="uid://b0mawr070wm1f" path="res://resources/stuff/lumber.tres" id="2_7tbx6"]
+[ext_resource type="Resource" uid="uid://bgwnhqde74sbv" path="res://resources/stuff/barrel.tres" id="3_sov1k"]
+[ext_resource type="Script" uid="uid://bgsfrx2iewkdg" path="res://data/recipe.gd" id="4_ddmgq"]
+
+[resource]
+script = ExtResource("4_ddmgq")
+name = "Barrel"
+recipe_id = "workshop_barrel"
+turns = 2
+input = Dictionary[ExtResource("1_0n5h5"), int]({
+ExtResource("2_7tbx6"): 1
+})
+output = Dictionary[ExtResource("1_0n5h5"), int]({
+ExtResource("3_sov1k"): 1
+})
+unlocked = true
+exp_to = Array[String](["Carpentry"])
+metadata/_custom_type_script = "uid://bgsfrx2iewkdg"

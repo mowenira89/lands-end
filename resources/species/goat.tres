@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="Species" load_steps=7 format=3 uid="uid://cil8061gqrv20"]
+
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="1_mq05q"]
+[ext_resource type="Resource" uid="uid://cl557w71grl11" path="res://resources/stuff/milk.tres" id="2_yopb6"]
+[ext_resource type="Resource" uid="uid://bmws1mlrenym4" path="res://resources/stuff/meat.tres" id="3_yb0pi"]
+[ext_resource type="Resource" uid="uid://wi743x1twlm7" path="res://resources/stuff/pelt.tres" id="4_x44wn"]
+[ext_resource type="Resource" uid="uid://rk56y5f2253f" path="res://resources/stuff/horn.tres" id="5_brafp"]
+[ext_resource type="Script" uid="uid://cql7qljr6m0eh" path="res://data/species.gd" id="6_0nfwg"]
+
+[resource]
+script = ExtResource("6_0nfwg")
+name = "Goat"
+kind = 1
+diet = 2
+habitat = Array[int]([0, 4])
+kill_produce = Dictionary[ExtResource("1_mq05q"), float]({
+ExtResource("3_yb0pi"): 1.0,
+ExtResource("4_x44wn"): 1.0,
+ExtResource("5_brafp"): 2.0
+})
+harvest_produce = Dictionary[ExtResource("1_mq05q"), float]({
+ExtResource("2_yopb6"): 1.0
+})
+pop_factor = 1100.0
+offense = 2.0
+defense = 2.0
+speed = 2.0
+domestic_difficulty = 15.0
+rarity = 60.0
+steed = true
+game = true
+metadata/_custom_type_script = "uid://cql7qljr6m0eh"

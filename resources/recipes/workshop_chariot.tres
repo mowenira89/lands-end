@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="Recipe" load_steps=8 format=3 uid="uid://cwx4n6yusc5kk"]
+
+[ext_resource type="Script" uid="uid://sv35y3uxi1d4" path="res://data/research.gd" id="1_a4uwy"]
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="2_fagmt"]
+[ext_resource type="Resource" uid="uid://b0mawr070wm1f" path="res://resources/stuff/lumber.tres" id="3_vm44o"]
+[ext_resource type="Resource" uid="uid://dbu3g3vodg2g4" path="res://resources/stuff/wheel.tres" id="4_k5ijx"]
+[ext_resource type="Resource" uid="uid://d0m4h2tsxvfuw" path="res://resources/stuff/rope.tres" id="5_fagmt"]
+[ext_resource type="Resource" uid="uid://5nan1ehojfdi" path="res://resources/stuff/chariot.tres" id="5_wuga3"]
+[ext_resource type="Script" uid="uid://bgsfrx2iewkdg" path="res://data/recipe.gd" id="6_y3jo3"]
+
+[resource]
+script = ExtResource("6_y3jo3")
+name = "Chariot"
+recipe_id = "workshop_chariot"
+turns = 2
+input = Dictionary[ExtResource("2_fagmt"), int]({
+ExtResource("3_vm44o"): 3,
+ExtResource("4_k5ijx"): 2,
+ExtResource("5_fagmt"): 2
+})
+output = Dictionary[ExtResource("2_fagmt"), int]({
+ExtResource("5_wuga3"): 1
+})
+metadata/_custom_type_script = "uid://bgsfrx2iewkdg"

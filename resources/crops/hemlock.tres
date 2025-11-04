@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Crop" load_steps=4 format=3 uid="uid://c04npmyfoxmfl"]
+
+[ext_resource type="Resource" uid="uid://cgfi5f0jwo3rl" path="res://resources/stuff/hemlock.tres" id="1_7ijiw"]
+[ext_resource type="Script" uid="uid://df0ubl3ed2kks" path="res://data/crop.gd" id="2_gjynq"]
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="3_50h17"]
+
+[resource]
+script = ExtResource("2_gjynq")
+name = "Hemlock"
+produce = ExtResource("1_7ijiw")
+water_need = 4.0
+harvest_months = Array[int]([3, 4])
+crop_level = 2
+metadata/_custom_type_script = "uid://df0ubl3ed2kks"

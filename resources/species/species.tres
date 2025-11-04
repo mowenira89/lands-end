@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="Species" load_steps=7 format=3 uid="uid://bh7nc5thiv8wg"]
+
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="1_rl6yu"]
+[ext_resource type="Resource" uid="uid://bmws1mlrenym4" path="res://resources/stuff/meat.tres" id="2_as6y3"]
+[ext_resource type="Resource" uid="uid://cl557w71grl11" path="res://resources/stuff/milk.tres" id="2_tmqt4"]
+[ext_resource type="Resource" uid="uid://wi743x1twlm7" path="res://resources/stuff/pelt.tres" id="3_tmqt4"]
+[ext_resource type="Resource" uid="uid://rk56y5f2253f" path="res://resources/stuff/horn.tres" id="4_ohfvc"]
+[ext_resource type="Script" uid="uid://cql7qljr6m0eh" path="res://data/species.gd" id="5_frvjd"]
+
+[resource]
+script = ExtResource("5_frvjd")
+name = "Auroch"
+kind = 1
+diet = 2
+habitat = Array[int]([0])
+kill_produce = Dictionary[ExtResource("1_rl6yu"), float]({
+ExtResource("2_as6y3"): 3.0,
+ExtResource("3_tmqt4"): 4.0,
+ExtResource("4_ohfvc"): 1.0
+})
+harvest_produce = Dictionary[ExtResource("1_rl6yu"), float]({
+ExtResource("2_tmqt4"): 1.0
+})
+pop_factor = 900.0
+offense = 1.0
+defense = 2.0
+speed = 2.0
+domestic_difficulty = 40.0
+rarity = 50.0
+metadata/_custom_type_script = "uid://cql7qljr6m0eh"

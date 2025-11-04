@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="Building" load_steps=11 format=3 uid="uid://dsobv0dtpmuts"]
+
+[ext_resource type="Script" uid="uid://cql7qljr6m0eh" path="res://data/species.gd" id="1_t2km6"]
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="2_uddbd"]
+[ext_resource type="Script" uid="uid://ccm2i36mug8s5" path="res://data/condition.gd" id="3_ggqya"]
+[ext_resource type="Script" uid="uid://dsmkj4ogocjsc" path="res://data/buff.gd" id="3_y04pj"]
+[ext_resource type="Resource" uid="uid://ci7xc07dpcpek" path="res://resources/stuff/wood.tres" id="4_ggqya"]
+[ext_resource type="Script" uid="uid://c7267ldl7rrh7" path="res://data/district.gd" id="5_367el"]
+[ext_resource type="Script" uid="uid://53v6nxik0p28" path="res://data/level_up_slate.gd" id="6_k2rx3"]
+[ext_resource type="Script" uid="uid://bgsfrx2iewkdg" path="res://data/recipe.gd" id="7_qumqk"]
+[ext_resource type="Texture2D" uid="uid://dfq4othdaxtmw" path="res://images/buildings/dairy.png" id="8_367el"]
+[ext_resource type="Script" uid="uid://cydsc3td64w0o" path="res://data/building.gd" id="8_uwudk"]
+
+[resource]
+script = ExtResource("8_uwudk")
+image = ExtResource("8_367el")
+name = "Dairy"
+building_type = 1
+desc = "A place for harvesting and making dairy products."
+construction_cost = Dictionary[ExtResource("2_uddbd"), int]({
+ExtResource("4_ggqya"): 25
+})
+construcion_staff = Dictionary[int, int]({
+3: 20
+})
+turns_to_build = 2
+staff = Dictionary[int, int]({
+3: 10
+})
+production_slots = 2
+district_limit = 1
+district_type = 2
+metadata/_custom_type_script = "uid://cydsc3td64w0o"

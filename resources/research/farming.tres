@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Research" load_steps=6 format=3 uid="uid://da1n5sy3c02ns"]
+
+[ext_resource type="Script" uid="uid://cyp0jn8aqx8c3" path="res://data/events/effect.gd" id="2_yyxed"]
+[ext_resource type="Script" uid="uid://sv35y3uxi1d4" path="res://data/research.gd" id="3_mgyl5"]
+[ext_resource type="Script" uid="uid://cydsc3td64w0o" path="res://data/building.gd" id="4_kde7n"]
+[ext_resource type="Resource" uid="uid://l7viih7psvpj" path="res://resources/buildings/farm.tres" id="5_yro54"]
+[ext_resource type="Script" uid="uid://bgsfrx2iewkdg" path="res://data/recipe.gd" id="6_0xv1f"]
+
+[resource]
+script = ExtResource("3_mgyl5")
+name = "Farming"
+CLASS = 3
+unlocked_buildings = Array[ExtResource("4_kde7n")]([ExtResource("5_yro54")])
+exp_to_unlock = 45.0
+metadata/_custom_type_script = "uid://sv35y3uxi1d4"

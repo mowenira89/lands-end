@@ -1,0 +1,26 @@
+[gd_scene load_steps=5 format=3 uid="uid://br8ka0nmgyuh5"]
+
+[ext_resource type="Script" uid="uid://beio6q0eg0nw1" path="res://menus/production/hunt_fish_forage_button.gd" id="1_2e6sv"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2e6sv"]
+bg_color = Color(0.75623125, 0.14330488, 0.27609184, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4dftu"]
+bg_color = Color(0.25316024, 0.4994694, 0.19759282, 1)
+border_color = Color(0.8, 0.8, 0.8, 0)
+
+[sub_resource type="Theme" id="Theme_ejfx3"]
+Button/styles/focus = null
+Button/styles/hover = null
+Button/styles/normal = SubResource("StyleBoxFlat_2e6sv")
+Button/styles/pressed = SubResource("StyleBoxFlat_4dftu")
+
+[node name="HuntFishForageButton" type="Button"]
+custom_minimum_size = Vector2(100, 50)
+offset_right = 8.0
+offset_bottom = 8.0
+theme = SubResource("Theme_ejfx3")
+toggle_mode = true
+script = ExtResource("1_2e6sv")
+
+[connection signal="toggled" from="." to="." method="_on_toggled"]

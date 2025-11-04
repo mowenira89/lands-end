@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Research" load_steps=3 format=3 uid="uid://dope7atmj6mc5"]
+
+[ext_resource type="Script" uid="uid://cyp0jn8aqx8c3" path="res://data/events/effect.gd" id="1_1r5uy"]
+[ext_resource type="Script" uid="uid://sv35y3uxi1d4" path="res://data/research.gd" id="2_vsyk6"]
+
+[resource]
+script = ExtResource("2_vsyk6")
+name = "Lumber Mill"
+CLASS = 3
+unlocked_buildings = Array[String](["Lumber Mill"])
+exp_to_unlock = 20.0
+difficulty = 60.0
+message = "Your followers have become adept at handling lumber, why not build a lumber mill?"
+metadata/_custom_type_script = "uid://sv35y3uxi1d4"

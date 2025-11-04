@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Stuff" load_steps=2 format=3 uid="uid://uqynskwhoroq"]
+
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="1_csrwg"]
+
+[resource]
+script = ExtResource("1_csrwg")
+name = "Grain"
+vitamins = Array[int]([0, 4])
+value = 1.0
+exp_to = Array[String](["Mill"])
+metadata/_custom_type_script = "uid://1guolnr2part"

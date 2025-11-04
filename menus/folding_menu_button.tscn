@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://drua2c0f4n2g2"]
+
+[ext_resource type="Script" uid="uid://doujpjticbf1a" path="res://menus/folding_menu_button.gd" id="1_6m7lv"]
+
+[node name="FoldingMenuButton" type="Button"]
+offset_right = 8.0
+offset_bottom = 8.0
+script = ExtResource("1_6m7lv")
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

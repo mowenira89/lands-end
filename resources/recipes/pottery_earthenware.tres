@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="Recipe" load_steps=6 format=3 uid="uid://63kqehrgsxsw"]
+
+[ext_resource type="Script" uid="uid://sv35y3uxi1d4" path="res://data/research.gd" id="1_vh314"]
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="2_4fpne"]
+[ext_resource type="Resource" uid="uid://dkl8x3i4ujdmh" path="res://resources/stuff/clay.tres" id="3_oqno0"]
+[ext_resource type="Resource" uid="uid://cduf6tcy1xjne" path="res://resources/stuff/earthware.tres" id="4_ut5ii"]
+[ext_resource type="Script" uid="uid://bgsfrx2iewkdg" path="res://data/recipe.gd" id="5_p4p6b"]
+
+[resource]
+script = ExtResource("5_p4p6b")
+name = "Earthenware"
+recipe_id = "pottery_earthenware"
+input = Dictionary[ExtResource("2_4fpne"), int]({
+ExtResource("3_oqno0"): 1
+})
+output = Dictionary[ExtResource("2_4fpne"), int]({
+ExtResource("4_ut5ii"): 3
+})
+unlocked = true
+metadata/_custom_type_script = "uid://bgsfrx2iewkdg"

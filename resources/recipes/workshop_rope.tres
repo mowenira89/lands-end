@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="Recipe" load_steps=6 format=3 uid="uid://c7ndtp8i5lp2y"]
+
+[ext_resource type="Script" uid="uid://sv35y3uxi1d4" path="res://data/research.gd" id="1_lwv44"]
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="2_3kgeh"]
+[ext_resource type="Resource" uid="uid://bcpxofaciwmwc" path="res://resources/stuff/fiber.tres" id="3_np60l"]
+[ext_resource type="Resource" uid="uid://d0m4h2tsxvfuw" path="res://resources/stuff/rope.tres" id="4_ieumc"]
+[ext_resource type="Script" uid="uid://bgsfrx2iewkdg" path="res://data/recipe.gd" id="5_1e41o"]
+
+[resource]
+script = ExtResource("5_1e41o")
+name = "Rope"
+recipe_id = "workshop_rope"
+input = Dictionary[ExtResource("2_3kgeh"), int]({
+ExtResource("3_np60l"): 1
+})
+output = Dictionary[ExtResource("2_3kgeh"), int]({
+ExtResource("4_ieumc"): 3
+})
+unlocked = true
+metadata/_custom_type_script = "uid://bgsfrx2iewkdg"

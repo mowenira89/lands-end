@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="Recipe" load_steps=6 format=3 uid="uid://c783s4r840oo5"]
+
+[ext_resource type="Script" uid="uid://sv35y3uxi1d4" path="res://data/research.gd" id="1_gwrll"]
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="2_n20qs"]
+[ext_resource type="Resource" uid="uid://b0mawr070wm1f" path="res://resources/stuff/lumber.tres" id="3_7be8p"]
+[ext_resource type="Resource" uid="uid://diwjfqasnsyds" path="res://resources/stuff/loom.tres" id="4_ub7f5"]
+[ext_resource type="Script" uid="uid://bgsfrx2iewkdg" path="res://data/recipe.gd" id="5_y0udf"]
+
+[resource]
+script = ExtResource("5_y0udf")
+name = "Loom"
+recipe_id = "workshop_loom"
+input = Dictionary[ExtResource("2_n20qs"), int]({
+ExtResource("3_7be8p"): 1
+})
+output = Dictionary[ExtResource("2_n20qs"), int]({
+ExtResource("4_ub7f5"): 1
+})
+metadata/_custom_type_script = "uid://bgsfrx2iewkdg"

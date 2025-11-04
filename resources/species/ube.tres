@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Species" load_steps=4 format=3 uid="uid://bnvm6sybofl83"]
+
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="1_24v2v"]
+[ext_resource type="Resource" uid="uid://clk03cwyb375j" path="res://resources/stuff/ube.tres" id="2_xs7oe"]
+[ext_resource type="Script" uid="uid://cql7qljr6m0eh" path="res://data/species.gd" id="3_6pock"]
+
+[resource]
+script = ExtResource("3_6pock")
+name = "Ube"
+kind = 9
+diet = 4
+habitat = Array[int]([0, 3])
+kill_produce = Dictionary[ExtResource("1_24v2v"), float]({
+ExtResource("2_xs7oe"): 1.0
+})
+pop_factor = 300.0
+rarity = 10.0
+metadata/_custom_type_script = "uid://cql7qljr6m0eh"

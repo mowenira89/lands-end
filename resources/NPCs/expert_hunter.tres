@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="Person" load_steps=8 format=3 uid="uid://d8dijyawawpr"]
+
+[ext_resource type="Script" uid="uid://yw4ao3pn011l" path="res://data/beliefs.gd" id="1_wqhuq"]
+[ext_resource type="Script" uid="uid://dsmkj4ogocjsc" path="res://data/buff.gd" id="2_67fqn"]
+[ext_resource type="Script" uid="uid://b45mplkbjn0cv" path="res://data/buffs/hunting_buff.gd" id="3_7acc1"]
+[ext_resource type="Script" uid="uid://gbrjpbykuvv" path="res://data/person.gd" id="4_4i7u8"]
+
+[sub_resource type="Resource" id="Resource_8w04y"]
+script = ExtResource("1_wqhuq")
+metadata/_custom_type_script = "uid://yw4ao3pn011l"
+
+[sub_resource type="Resource" id="Resource_t08bd"]
+script = ExtResource("3_7acc1")
+amt = 0.5
+metadata/_custom_type_script = "uid://b45mplkbjn0cv"
+
+[sub_resource type="Resource" id="Resource_spn58"]
+script = ExtResource("3_7acc1")
+amt = 1.0
+metadata/_custom_type_script = "uid://b45mplkbjn0cv"
+
+[resource]
+script = ExtResource("4_4i7u8")
+title = "Expert Hunter"
+CLASS = 3
+description = "Further increases effectiveness of hunting."
+beliefs = SubResource("Resource_8w04y")
+offense = 4.0
+defense = 4.0
+speed = 4.0
+boss_buffs = Array[ExtResource("2_67fqn")]([SubResource("Resource_t08bd")])
+duke_buffs = Array[ExtResource("2_67fqn")]([SubResource("Resource_spn58")])
+level = 2
+metadata/_custom_type_script = "uid://gbrjpbykuvv"

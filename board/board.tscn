@@ -1,0 +1,1218 @@
+[gd_scene load_steps=37 format=4 uid="uid://bk2g77q671iqj"]
+
+[ext_resource type="Texture2D" uid="uid://baxsb220juhmv" path="res://images/territory_tiles/water.png" id="1_k4dee"]
+[ext_resource type="Script" uid="uid://ckhcwb7x1r2bg" path="res://board/board.gd" id="1_vj8kq"]
+[ext_resource type="Texture2D" uid="uid://c1qebborubp0j" path="res://images/territory_tiles/swamp.png" id="2_vj8kq"]
+[ext_resource type="Script" uid="uid://dtbq34nfkr5wy" path="res://board/pop_hud.gd" id="4_33x2r"]
+[ext_resource type="PackedScene" uid="uid://yc31nwnfd2jq" path="res://menus/district_view/district_button.tscn" id="4_eiwly"]
+[ext_resource type="Script" uid="uid://rs6iury47p8w" path="res://menus/district_view/district_view.gd" id="4_hecc7"]
+[ext_resource type="Script" uid="uid://pbwku8osdmj4" path="res://menus/territory_view/territory_stats.gd" id="4_qhr1h"]
+[ext_resource type="PackedScene" uid="uid://bu6t2yd68incl" path="res://menus/HUD/pop_num.tscn" id="5_wov7i"]
+[ext_resource type="Script" uid="uid://ww2y3sdh81nf" path="res://menus/stockpile_menu.gd" id="6_4go2t"]
+[ext_resource type="Script" uid="uid://bs0wt8yfe41wb" path="res://board/build_menu.gd" id="7_3apeh"]
+[ext_resource type="Script" uid="uid://bo7ljv53gr6y1" path="res://board/district_view_top.gd" id="7_fsjqe"]
+[ext_resource type="Script" uid="uid://mslklkmxognr" path="res://menus/opening_screen/opening_screen.gd" id="7_vkrn4"]
+[ext_resource type="Script" uid="uid://pd56c2um5c4e" path="res://board/workshop_view.gd" id="9_16ejo"]
+[ext_resource type="Script" uid="uid://bbjxejel7emw4" path="res://board/end_turn_window.gd" id="9_cjkqk"]
+[ext_resource type="Script" uid="uid://ni3p673fm4t8" path="res://board/camera.gd" id="9_jnjuh"]
+[ext_resource type="Script" uid="uid://c3ee44aivggig" path="res://board/farm_view.gd" id="9_tnodt"]
+[ext_resource type="Script" uid="uid://6bcsfl7x1ih8" path="res://menus/opening_screen/opening_screen_2.gd" id="10_vjydb"]
+[ext_resource type="Script" uid="uid://ccdinbvqd4ok1" path="res://board/production_menu.gd" id="12_qnixg"]
+[ext_resource type="Script" uid="uid://cwsqqq88gexxh" path="res://board/hunt_fish_forage.gd" id="14_27a2r"]
+[ext_resource type="Script" uid="uid://dxi1lvpj31808" path="res://board/obtain_menu.gd" id="14_tnodt"]
+[ext_resource type="Script" uid="uid://dl0cc1h3x7mqe" path="res://board/message.gd" id="15_vqlxe"]
+[ext_resource type="Script" uid="uid://cravywermbigv" path="res://board/seed_selector.gd" id="16_2rmqj"]
+[ext_resource type="Script" uid="uid://dvbpd1emqbt60" path="res://board/extention_panel.gd" id="17_gyi22"]
+[ext_resource type="Script" uid="uid://cofmvp8katvhp" path="res://board/people_menu.gd" id="18_4uel8"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_eiwly"]
+texture = ExtResource("1_k4dee")
+texture_region_size = Vector2i(125, 125)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hecc7"]
+texture = ExtResource("2_vj8kq")
+texture_region_size = Vector2i(125, 125)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_mu6qt"]
+tile_shape = 3
+tile_size = Vector2i(113, 129)
+sources/1 = SubResource("TileSetAtlasSource_eiwly")
+sources/2 = SubResource("TileSetAtlasSource_hecc7")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4go2t"]
+texture = ExtResource("2_vj8kq")
+texture_region_size = Vector2i(125, 125)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_vkrn4"]
+tile_shape = 3
+tile_size = Vector2i(112, 130)
+sources/0 = SubResource("TileSetAtlasSource_4go2t")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cjkqk"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_33x2r"]
+bg_color = Color(0.7236968, 0.72370553, 0.6880513, 1)
+
+[sub_resource type="Theme" id="Theme_wov7i"]
+Button/colors/font_disabled_color = Color(0, 0, 0, 0.5019608)
+Button/styles/disabled = SubResource("StyleBoxFlat_cjkqk")
+Button/styles/pressed = SubResource("StyleBoxFlat_33x2r")
+
+[sub_resource type="Theme" id="Theme_16ejo"]
+
+[sub_resource type="Theme" id="Theme_27a2r"]
+Label/font_sizes/font_size = 30
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4go2t"]
+bg_color = Color(0.07284262, 0.072842635, 0.072842576, 1)
+
+[sub_resource type="Theme" id="Theme_vkrn4"]
+Label/font_sizes/font_size = 20
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_4go2t")
+
+[node name="Board" type="Node2D"]
+script = ExtResource("1_vj8kq")
+
+[node name="Water" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AAACAAIAAQAAAAAAAAACAAEAAQAAAAAAAAADAAEAAQAAAAAAAAADAAIAAQAAAAAAAAAEAAIAAQAAAAAAAAAEAAEAAQAAAAAAAAAFAAIAAQAAAAAAAAAFAAEAAQAAAAAAAAAGAAIAAQAAAAAAAAAFAAMAAQAAAAAAAAAEAAMAAQAAAAAAAAADAAMAAQAAAAAAAAACAAMAAQAAAAAAAAABAAMAAQAAAAAAAAABAAIAAQAAAAAAAAABAAEAAQAAAAAAAAACAAAAAQAAAAAAAAADAAAAAQAAAAAAAAAEAAAAAQAAAAAAAAAFAAAAAQAAAAAAAAAGAAAAAQAAAAAAAAAGAAEAAQAAAAAAAAAHAAEAAQAAAAAAAAAIAAIAAQAAAAAAAAAIAAMAAQAAAAAAAAAIAAQAAQAAAAAAAAAHAAQAAQAAAAAAAAAGAAQAAQAAAAAAAAAFAAQAAQAAAAAAAAAHAAIAAQAAAAAAAAAHAAMAAQAAAAAAAAAGAAMAAQAAAAAAAAAAAAEAAQAAAAAAAAD//wEAAQAAAAAAAAD//wIAAQAAAAAAAAD+/wMAAQAAAAAAAAD+/wQAAQAAAAAAAAD9/wUAAQAAAAAAAAD+/wYAAQAAAAAAAAD//wYAAQAAAAAAAAD//wcAAQAAAAAAAAAAAAYAAQAAAAAAAAAAAAcAAQAAAAAAAAABAAcAAQAAAAAAAAACAAYAAQAAAAAAAAACAAcAAQAAAAAAAAADAAcAAQAAAAAAAAAEAAcAAQAAAAAAAAAFAAcAAQAAAAAAAAAGAAcAAQAAAAAAAAAHAAcAAQAAAAAAAAAIAAcAAQAAAAAAAAAJAAYAAQAAAAAAAAAKAAYAAQAAAAAAAAAKAAUAAQAAAAAAAAALAAQAAQAAAAAAAAALAAMAAQAAAAAAAAAKAAMAAQAAAAAAAAALAAIAAQAAAAAAAAAKAAIAAQAAAAAAAAAKAAEAAQAAAAAAAAAJAAEAAQAAAAAAAAAJAAAAAQAAAAAAAAAIAAAAAQAAAAAAAAAHAAAAAQAAAAAAAAAIAAEAAQAAAAAAAAAJAAIAAQAAAAAAAAAJAAMAAQAAAAAAAAAKAAQAAQAAAAAAAAAJAAUAAQAAAAAAAAAIAAUAAQAAAAAAAAAJAAQAAQAAAAAAAAAIAAYAAQAAAAAAAAAHAAYAAQAAAAAAAAAHAAUAAQAAAAAAAAAGAAUAAQAAAAAAAAAGAAYAAQAAAAAAAAAFAAUAAQAAAAAAAAAEAAUAAQAAAAAAAAAEAAYAAQAAAAAAAAAFAAYAAQAAAAAAAAAEAAQAAQAAAAAAAAADAAUAAQAAAAAAAAADAAYAAQAAAAAAAAACAAUAAQAAAAAAAAADAAQAAQAAAAAAAAACAAQAAQAAAAAAAAABAAUAAQAAAAAAAAABAAYAAQAAAAAAAAAAAAUAAQAAAAAAAAABAAQAAQAAAAAAAAAAAAQAAQAAAAAAAAD//wUAAQAAAAAAAAAAAAMAAQAAAAAAAAAAAAIAAQAAAAAAAAD//wMAAQAAAAAAAAD//wQAAQAAAAAAAAD+/wUAAQAAAAAAAAAAAAAAAQAAAAAAAAABAAAAAQAAAAAAAAACAP//AQAAAAAAAAADAP//AQAAAAAAAAAEAP//AQAAAAAAAAAFAP//AQAAAAAAAAD+/wIAAQAAAAAAAAD9/wIAAQAAAAAAAAD8/wIAAQAAAAAAAAD7/wEAAQAAAAAAAAD8/wAAAQAAAAAAAAD8////AQAAAAAAAAD9//7/AQAAAAAAAAD+//7/AQAAAAAAAAD+//3/AQAAAAAAAAD///7/AQAAAAAAAAAAAP7/AQAAAAAAAAAAAP3/AQAAAAAAAAABAP3/AQAAAAAAAAACAP3/AQAAAAAAAAADAP3/AQAAAAAAAAAEAP7/AQAAAAAAAAAFAP7/AQAAAAAAAAD9////AQAAAAAAAAABAP7/AQAAAAAAAAACAP7/AQAAAAAAAAADAP7/AQAAAAAAAAD9/wMAAQAAAAAAAAD8/wMAAQAAAAAAAAD8/wEAAQAAAAAAAAD9/wAAAQAAAAAAAAD+/wAAAQAAAAAAAAD+////AQAAAAAAAAD/////AQAAAAAAAAAAAP//AQAAAAAAAAABAP//AQAAAAAAAAD9/wEAAQAAAAAAAAD//wAAAQAAAAAAAAD+/wEAAQAAAAAAAAABAAgAAQAAAAAAAAABAAkAAQAAAAAAAAACAAgAAQAAAAAAAAADAAgAAQAAAAAAAAAEAAgAAQAAAAAAAAAFAAgAAQAAAAAAAAAGAAgAAQAAAAAAAAAHAAgAAQAAAAAAAAAIAAgAAQAAAAAAAAAJAAgAAQAAAAAAAAAKAAgAAQAAAAAAAAAIAAkAAQAAAAAAAAAHAAkAAQAAAAAAAAAGAAkAAQAAAAAAAAAGAAoAAQAAAAAAAAAFAAoAAQAAAAAAAAAEAAoAAQAAAAAAAAADAAoAAQAAAAAAAAACAAoAAQAAAAAAAAABAAoAAQAAAAAAAAACAAkAAQAAAAAAAAAFAAkAAQAAAAAAAAAEAAkAAQAAAAAAAAADAAkAAQAAAAAAAAAJAAoAAQAAAAAAAAAJAAkAAQAAAAAAAAAIAAoAAQAAAAAAAAAHAAoAAQAAAAAAAAAGAAsAAQAAAAAAAAAFAAsAAQAAAAAAAAAEAAsAAQAAAAAAAAADAAsAAQAAAAAAAAACAAsAAQAAAAAAAAABAAsAAQAAAAAAAAAKAAcAAQAAAAAAAAALAAYAAQAAAAAAAAAMAAYAAQAAAAAAAAALAAUAAQAAAAAAAAALAAcAAQAAAAAAAAALAAgAAQAAAAAAAAAKAAkAAQAAAAAAAAAKAAoAAQAAAAAAAAAJAAsAAQAAAAAAAAAIAAsAAQAAAAAAAAAIAAwAAQAAAAAAAAAHAAsAAQAAAAAAAAAHAAwAAQAAAAAAAAALAAoAAQAAAAAAAAALAAkAAQAAAAAAAAAMAAgAAQAAAAAAAAAMAAcAAQAAAAAAAAANAAYAAQAAAAAAAAANAAUAAQAAAAAAAAANAAQAAQAAAAAAAAAMAAUAAQAAAAAAAAAMAAQAAQAAAAAAAAAMAAIAAQAAAAAAAAAMAAMAAQAAAAAAAAALAAEAAQAAAAAAAAALAAAAAQAAAAAAAAAKAAAAAQAAAAAAAAAGAP//AQAAAAAAAAAEAP3/AQAAAAAAAAAFAP3/AQAAAAAAAAAGAP7/AQAAAAAAAAAHAP7/AQAAAAAAAAAHAP//AQAAAAAAAAAIAP//AQAAAAAAAAAKAP//AQAAAAAAAAAJAP//AQAAAAAAAAAJAP7/AQAAAAAAAAAIAP7/AQAAAAAAAAAHAP3/AQAAAAAAAAAGAP3/AQAAAAAAAAAFAPz/AQAAAAAAAAAEAPz/AQAAAAAAAAADAPz/AQAAAAAAAAACAPz/AQAAAAAAAAD///3/AQAAAAAAAAD9//3/AQAAAAAAAAAAAPz/AQAAAAAAAAABAPz/AQAAAAAAAAAEAPv/AQAAAAAAAAAFAPv/AQAAAAAAAAAGAPz/AQAAAAAAAAAGAPv/AQAAAAAAAAAHAPz/AQAAAAAAAAAIAP3/AQAAAAAAAAAKAP7/AQAAAAAAAAAJAP3/AQAAAAAAAAAIAPz/AQAAAAAAAAADAPv/AQAAAAAAAAACAPv/AQAAAAAAAAABAPv/AQAAAAAAAAAAAPv/AQAAAAAAAAD///z/AQAAAAAAAAD+//z/AQAAAAAAAAD9//z/AQAAAAAAAAD8//3/AQAAAAAAAAD8//7/AQAAAAAAAAD7////AQAAAAAAAAD7/wAAAQAAAAAAAAD6/wEAAQAAAAAAAAD6/wIAAQAAAAAAAAD6/wMAAQAAAAAAAAD7/wQAAQAAAAAAAAD8/wQAAQAAAAAAAAD7/wUAAQAAAAAAAAD8/wUAAQAAAAAAAAD8/wYAAQAAAAAAAAD9/wYAAQAAAAAAAAD9/wcAAQAAAAAAAAD+/wgAAQAAAAAAAAD7/wMAAQAAAAAAAAD7/wIAAQAAAAAAAAD9/wQAAQAAAAAAAAAAAAgAAQAAAAAAAAAAAAkAAQAAAAAAAAD//wkAAQAAAAAAAAD//wgAAQAAAAAAAAD+/wcAAQAAAAAAAAD+/wkAAQAAAAAAAAD//woAAQAAAAAAAAD//wsAAQAAAAAAAAAAAAwAAQAAAAAAAAABAAwAAQAAAAAAAAAAAAsAAQAAAAAAAAAAAAoAAQAAAAAAAAD8/wcAAQAAAAAAAAD9/wgAAQAAAAAAAAD9/wkAAQAAAAAAAAD+/woAAQAAAAAAAAD+/wsAAQAAAAAAAAD7/wcAAQAAAAAAAAD7/wYAAQAAAAAAAAD6/wUAAQAAAAAAAAD6/wQAAQAAAAAAAAD5/wMAAQAAAAAAAAD5/wIAAQAAAAAAAAD5/wQAAQAAAAAAAAD8/wgAAQAAAAAAAAD8/wkAAQAAAAAAAAD9/woAAQAAAAAAAAD9/wsAAQAAAAAAAAD7/wkAAQAAAAAAAAD7/wgAAQAAAAAAAAD6/wcAAQAAAAAAAAD6/wYAAQAAAAAAAAD5/wUAAQAAAAAAAAD5/wEAAQAAAAAAAAD6/wAAAQAAAAAAAAD6////AQAAAAAAAAD7//7/AQAAAAAAAAD7//3/AQAAAAAAAAD8//z/AQAAAAAAAAD6//7/AQAAAAAAAAD5////AQAAAAAAAAD5/wAAAQAAAAAAAAD4////AQAAAAAAAAD5//7/AQAAAAAAAAD5//3/AQAAAAAAAAD6//z/AQAAAAAAAAD7//z/AQAAAAAAAAD7//v/AQAAAAAAAAD8//v/AQAAAAAAAAD9//v/AQAAAAAAAAD+//r/AQAAAAAAAAD///r/AQAAAAAAAAD///v/AQAAAAAAAAAAAPr/AQAAAAAAAAABAPr/AQAAAAAAAAD+//v/AQAAAAAAAAD6//3/AQAAAAAAAAD6//v/AQAAAAAAAAD8//r/AQAAAAAAAAD9//r/AQAAAAAAAAACAPr/AQAAAAAAAAADAPr/AQAAAAAAAAAEAPr/AQAAAAAAAAAFAPr/AQAAAAAAAAAHAPv/AQAAAAAAAAAHAPr/AQAAAAAAAAAGAPr/AQAAAAAAAAADAPn/AQAAAAAAAAACAPn/AQAAAAAAAAD5//v/AQAAAAAAAAD5//z/AQAAAAAAAAD4//3/AQAAAAAAAAD4//7/AQAAAAAAAAD4/wAAAQAAAAAAAAD4/wEAAQAAAAAAAAD4/wMAAQAAAAAAAAD6//r/AQAAAAAAAAD7//r/AQAAAAAAAAD7//n/AQAAAAAAAAD8//n/AQAAAAAAAAD9//n/AQAAAAAAAAD+//n/AQAAAAAAAAD///n/AQAAAAAAAAAAAPn/AQAAAAAAAAABAPn/AQAAAAAAAAAEAPn/AQAAAAAAAAAIAPv/AQAAAAAAAAAJAPz/AQAAAAAAAAAKAP3/AQAAAAAAAAALAP7/AQAAAAAAAAAOAAQAAQAAAAAAAAANAAMAAQAAAAAAAAANAAIAAQAAAAAAAAANAAEAAQAAAAAAAAANAAAAAQAAAAAAAAAMAP//AQAAAAAAAAAMAP7/AQAAAAAAAAAMAP3/AQAAAAAAAAAMAPz/AQAAAAAAAAAMAPv/AQAAAAAAAAANAPv/AQAAAAAAAAAOAPz/AQAAAAAAAAANAP3/AQAAAAAAAAAOAP7/AQAAAAAAAAAOAP//AQAAAAAAAAAOAAAAAQAAAAAAAAAOAAEAAQAAAAAAAAAOAAIAAQAAAAAAAAAOAAMAAQAAAAAAAAANAP//AQAAAAAAAAANAP7/AQAAAAAAAAANAPz/AQAAAAAAAAAMAAEAAQAAAAAAAAAMAAAAAQAAAAAAAAALAP//AQAAAAAAAAALAP3/AQAAAAAAAAANAPr/AQAAAAAAAAAMAPn/AQAAAAAAAAAMAPr/AQAAAAAAAAALAPn/AQAAAAAAAAAKAPn/AQAAAAAAAAAJAPn/AQAAAAAAAAAIAPn/AQAAAAAAAAAHAPn/AQAAAAAAAAAGAPn/AQAAAAAAAAAFAPn/AQAAAAAAAAD+//j/AQAAAAAAAAD9//j/AQAAAAAAAAD8//j/AQAAAAAAAAD7//j/AQAAAAAAAAABAPj/AQAAAAAAAAACAPj/AQAAAAAAAAADAPj/AQAAAAAAAAAEAPj/AQAAAAAAAAAFAPj/AQAAAAAAAAAGAPj/AQAAAAAAAAAHAPj/AQAAAAAAAAAIAPj/AQAAAAAAAAAJAPj/AQAAAAAAAAAKAPj/AQAAAAAAAAALAPj/AQAAAAAAAAAMAPj/AQAAAAAAAAD///j/AQAAAAAAAAAAAPj/AQAAAAAAAAAIAPr/AQAAAAAAAAAJAPr/AQAAAAAAAAAJAPv/AQAAAAAAAAAKAPr/AQAAAAAAAAAKAPv/AQAAAAAAAAALAPr/AQAAAAAAAAALAPv/AQAAAAAAAAAKAPz/AQAAAAAAAAALAPz/AQAAAAAAAAAOAP3/AQAAAAAAAAAPAP7/AQAAAAAAAAAPAP//AQAAAAAAAAAPAAAAAQAAAAAAAAAPAAEAAQAAAAAAAAAPAAIAAQAAAAAAAAAPAAQAAQAAAAAAAAAOAAUAAQAAAAAAAAAOAAYAAQAAAAAAAAANAAcAAQAAAAAAAAAOAAgAAQAAAAAAAAANAAkAAQAAAAAAAAAOAAoAAQAAAAAAAAANAAsAAQAAAAAAAAAOAAwAAQAAAAAAAAANAAwAAQAAAAAAAAAMAAwAAQAAAAAAAAALAAwAAQAAAAAAAAAKAAwAAQAAAAAAAAAJAAwAAQAAAAAAAAAGAAwAAQAAAAAAAAAFAAwAAQAAAAAAAAAEAAwAAQAAAAAAAAADAAwAAQAAAAAAAAACAAwAAQAAAAAAAAD//wwAAQAAAAAAAAD+/wwAAQAAAAAAAAD9/wwAAQAAAAAAAAD8/wwAAQAAAAAAAAD7/wwAAQAAAAAAAAD6/wwAAQAAAAAAAAD5/wwAAQAAAAAAAAD4/wsAAQAAAAAAAAD5/woAAQAAAAAAAAD4/wkAAQAAAAAAAAD4/wgAAQAAAAAAAAD4/wcAAQAAAAAAAAD5/wYAAQAAAAAAAAD4/wUAAQAAAAAAAAD4/wQAAQAAAAAAAAD4/wIAAQAAAAAAAAD3/wEAAQAAAAAAAAD3////AQAAAAAAAAD3//7/AQAAAAAAAAD3//3/AQAAAAAAAAD3//z/AQAAAAAAAAD3//v/AQAAAAAAAAD3//r/AQAAAAAAAAD3//n/AQAAAAAAAAD3//j/AQAAAAAAAAD4//j/AQAAAAAAAAD5//j/AQAAAAAAAAD6//j/AQAAAAAAAAD4//n/AQAAAAAAAAD5//n/AQAAAAAAAAD6//n/AQAAAAAAAAD5//r/AQAAAAAAAAD4//v/AQAAAAAAAAD4//r/AQAAAAAAAAD4//z/AQAAAAAAAAD5/wcAAQAAAAAAAAD5/wgAAQAAAAAAAAD5/wkAAQAAAAAAAAD6/woAAQAAAAAAAAD5/wsAAQAAAAAAAAD6/wkAAQAAAAAAAAD6/wgAAQAAAAAAAAD6/wsAAQAAAAAAAAD7/woAAQAAAAAAAAD8/woAAQAAAAAAAAD7/wsAAQAAAAAAAAD8/wsAAQAAAAAAAAD4/woAAQAAAAAAAAD4/wYAAQAAAAAAAAD3/wMAAQAAAAAAAAD3/wAAAQAAAAAAAAANAPj/AQAAAAAAAAANAPn/AQAAAAAAAAAOAPn/AQAAAAAAAAAOAPr/AQAAAAAAAAAPAPr/AQAAAAAAAAAOAPj/AQAAAAAAAAAPAPj/AQAAAAAAAAAOAPv/AQAAAAAAAAAPAPz/AQAAAAAAAAAPAP3/AQAAAAAAAAAPAPv/AQAAAAAAAAAPAPn/AQAAAAAAAAAPAAMAAQAAAAAAAAAPAAUAAQAAAAAAAAAPAAYAAQAAAAAAAAAOAAcAAQAAAAAAAAAPAAgAAQAAAAAAAAAOAAkAAQAAAAAAAAAPAAoAAQAAAAAAAAAOAAsAAQAAAAAAAAAPAAwAAQAAAAAAAAAMAAsAAQAAAAAAAAANAAoAAQAAAAAAAAAMAAkAAQAAAAAAAAANAAgAAQAAAAAAAAAJAAcAAQAAAAAAAAAMAAoAAQAAAAAAAAALAAsAAQAAAAAAAAAKAAsAAQAAAAAAAAAPAAcAAQAAAAAAAAAPAAkAAQAAAAAAAAAPAAsAAQAAAAAAAAAQAAoAAQAAAAAAAAAQAAwAAQAAAAAAAAAQAAgAAQAAAAAAAAAQAAYAAQAAAAAAAAAQAAQAAQAAAAAAAAAQAAIAAQAAAAAAAAAQAAAAAQAAAAAAAAAQAP7/AQAAAAAAAAAQAPz/AQAAAAAAAAAQAPr/AQAAAAAAAAAQAPj/AQAAAAAAAAD3/wUAAQAAAAAAAAD3/wcAAQAAAAAAAAD3/wkAAQAAAAAAAAD3/wsAAQAAAAAAAAD4/wwAAQAAAAAAAAD3/wIAAQAAAAAAAAD3/wQAAQAAAAAAAAD3/wYAAQAAAAAAAAD3/wgAAQAAAAAAAAD3/woAAQAAAAAAAAD3/wwAAQAAAAAAAAA=")
+tile_set = SubResource("TileSet_mu6qt")
+
+[node name="Ground" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AAABAAEAAAAAAAAAAAAAAAEAAAAAAAAAAAD//wEAAAAAAAAAAAD//wIAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAMAAAAAAAAAAAABAAMAAAAAAAAAAAACAAMAAAAAAAAAAAADAAMAAAAAAAAAAAAEAAMAAAAAAAAAAAAFAAMAAAAAAAAAAAAFAAIAAAAAAAAAAAAGAAIAAAAAAAAAAAAGAAMAAAAAAAAAAAAFAAEAAAAAAAAAAAAEAAEAAAAAAAAAAAAEAAAAAAAAAAAAAAADAAAAAAAAAAAAAAADAP//AAAAAAAAAAACAP//AAAAAAAAAAACAP7/AAAAAAAAAAABAP7/AAAAAAAAAAAAAP7/AAAAAAAAAAD///7/AAAAAAAAAAD+//7/AAAAAAAAAAD+////AAAAAAAAAAD+/wAAAAAAAAAAAAACAAEAAAAAAAAAAAACAAIAAAAAAAAAAAADAAIAAAAAAAAAAAAEAAIAAAAAAAAAAAADAAEAAAAAAAAAAAACAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD//wAAAAAAAAAAAAD+/wEAAAAAAAAAAAD/////AAAAAAAAAAAAAP//AAAAAAAAAAABAP//AAAAAAAAAAADAAQAAAAAAAAAAAACAAUAAAAAAAAAAAABAAUAAAAAAAAAAAADAAYAAAAAAAAAAAADAAUAAAAAAAAAAAAEAAYAAAAAAAAAAAAEAAUAAAAAAAAAAAAFAAYAAAAAAAAAAAAGAAYAAAAAAAAAAAAFAAcAAAAAAAAAAAAGAAcAAAAAAAAAAAAHAAcAAAAAAAAAAAAIAAcAAAAAAAAAAAAJAAcAAAAAAAAAAAAKAAYAAAAAAAAAAAALAAYAAAAAAAAAAAAKAAUAAAAAAAAAAAALAAUAAAAAAAAAAAALAAQAAAAAAAAAAAAMAAQAAAAAAAAAAAALAAMAAAAAAAAAAAD+/wMAAAAAAAAAAAD+/wIAAAAAAAAAAAD9/wEAAAAAAAAAAAD8/wEAAAAAAAAAAAD8/wIAAAAAAAAAAAD8/wMAAAAAAAAAAAD9/wMAAAAAAAAAAAD//wQAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAUAAAAAAAAAAAD//wUAAAAAAAAAAAD+/wUAAAAAAAAAAAD+/wQAAAAAAAAAAAD9/wQAAAAAAAAAAAD9/wUAAAAAAAAAAAABAAIAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_vkrn4")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." groups=["CanvasLayer"]]
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PopHUD" type="ColorRect" parent="CanvasLayer/MarginContainer"]
+custom_minimum_size = Vector2(525, 80)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+color = Color(0.11764706, 0.11764706, 0.11764706, 1)
+script = ExtResource("4_33x2r")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/MarginContainer/PopHUD"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/MarginContainer/PopHUD/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/MarginContainer/PopHUD/MarginContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/MarginContainer/PopHUD/MarginContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="CanvasLayer/MarginContainer/PopHUD/MarginContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+text = "Idle"
+horizontal_alignment = 2
+
+[node name="Label3" type="Label" parent="CanvasLayer/MarginContainer/PopHUD/MarginContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+text = "Employed"
+
+[node name="VBoxContainer5" type="VBoxContainer" parent="CanvasLayer/MarginContainer/PopHUD/MarginContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/MarginContainer/PopHUD/MarginContainer/HBoxContainer/VBoxContainer5"]
+layout_mode = 2
+text = "Monks"
+
+[node name="Monks" parent="CanvasLayer/MarginContainer/PopHUD/MarginContainer/HBoxContainer/VBoxContainer5" instance=ExtResource("5_wov7i")]
+layout_mode = 2
+
+[node name="Monks2" parent="CanvasLayer/MarginContainer/PopHUD/MarginContainer/HBoxContainer/VBoxContainer5" instance=ExtResource("5_wov7i")]
+layout_mode = 2
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="CanvasLayer/MarginContainer/PopHUD/MarginContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="SoldiersLabel" type="Label" parent="CanvasLayer/MarginContainer/PopHUD/MarginContainer/HBoxContainer/VBoxContainer2"]
+layout_mode = 2
+text = "Soldiers"
+
+[node name="Soldiers" parent="CanvasLayer/MarginContainer/PopHUD/MarginContainer/HBoxContainer/VBoxContainer2" instance=ExtResource("5_wov7i")]
+layout_mode = 2
+
+[node name="Soldiers2" parent="CanvasLayer/MarginContainer/PopHUD/MarginContainer/HBoxContainer/VBoxContainer2" instance=ExtResource("5_wov7i")]
+layout_mode = 2
+
+[node name="VBoxContainer3" type="VBoxContainer" parent="CanvasLayer/MarginContainer/PopHUD/MarginContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/MarginContainer/PopHUD/MarginContainer/HBoxContainer/VBoxContainer3"]
+layout_mode = 2
+text = "Artists"
+horizontal_alignment = 1
+
+[node name="Artists" parent="CanvasLayer/MarginContainer/PopHUD/MarginContainer/HBoxContainer/VBoxContainer3" instance=ExtResource("5_wov7i")]
+layout_mode = 2
+
+[node name="Artists2" parent="CanvasLayer/MarginContainer/PopHUD/MarginContainer/HBoxContainer/VBoxContainer3" instance=ExtResource("5_wov7i")]
+layout_mode = 2
+
+[node name="VBoxContainer4" type="VBoxContainer" parent="CanvasLayer/MarginContainer/PopHUD/MarginContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/MarginContainer/PopHUD/MarginContainer/HBoxContainer/VBoxContainer4"]
+layout_mode = 2
+text = "Followers"
+horizontal_alignment = 1
+
+[node name="Follower" parent="CanvasLayer/MarginContainer/PopHUD/MarginContainer/HBoxContainer/VBoxContainer4" instance=ExtResource("5_wov7i")]
+layout_mode = 2
+
+[node name="Follower2" parent="CanvasLayer/MarginContainer/PopHUD/MarginContainer/HBoxContainer/VBoxContainer4" instance=ExtResource("5_wov7i")]
+layout_mode = 2
+
+[node name="SideMenu" type="ColorRect" parent="CanvasLayer"]
+custom_minimum_size = Vector2(400, 0)
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -791.0
+offset_top = 4.0
+offset_right = -2.0
+offset_bottom = 1.0
+grow_horizontal = 0
+grow_vertical = 2
+color = Color(0.11858138, 0.11858138, 0.11858138, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/SideMenu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -12.0
+offset_top = -8.5
+offset_bottom = 8.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/SideMenu/MarginContainer"]
+layout_mode = 2
+
+[node name="TopPanel" type="MarginContainer" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 400)
+layout_mode = 2
+theme_override_constants/margin_right = 0
+
+[node name="TerritoryStats" type="ColorRect" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel"]
+layout_mode = 2
+color = Color(0.09998604, 0.09998598, 0.099985994, 1)
+script = ExtResource("4_qhr1h")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/TerritoryStats"]
+layout_mode = 0
+offset_right = 592.0
+offset_bottom = 265.0
+theme_override_constants/margin_top = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/TerritoryStats/MarginContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/TerritoryStats/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Name"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/TerritoryStats/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/TerritoryStats/MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "Resources:"
+
+[node name="Resources" type="RichTextLabel" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/TerritoryStats/MarginContainer/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(500, 70)
+layout_mode = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/TerritoryStats/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/TerritoryStats/MarginContainer/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+text = "Flora: "
+
+[node name="Flora" type="RichTextLabel" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/TerritoryStats/MarginContainer/VBoxContainer/HBoxContainer2"]
+custom_minimum_size = Vector2(500, 70)
+layout_mode = 2
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/TerritoryStats/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/TerritoryStats/MarginContainer/VBoxContainer/HBoxContainer3"]
+layout_mode = 2
+text = "Fauna: "
+
+[node name="Fauna" type="RichTextLabel" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/TerritoryStats/MarginContainer/VBoxContainer/HBoxContainer3"]
+custom_minimum_size = Vector2(500, 70)
+layout_mode = 2
+
+[node name="BuildMenu" type="ColorRect" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel"]
+layout_mode = 2
+color = Color(0.0253638, 0.0253638, 0.025363795, 1)
+script = ExtResource("7_3apeh")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/BuildMenu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/BuildMenu/MarginContainer"]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/BuildMenu/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="PotentialBuildings" type="GridContainer" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/BuildMenu/MarginContainer/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(300, 200)
+layout_mode = 2
+columns = 6
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/BuildMenu/MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="BuildingName" type="Label" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/BuildMenu/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+text = "Camp"
+horizontal_alignment = 1
+
+[node name="BuildingImage" type="TextureRect" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/BuildMenu/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(75, 75)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+expand_mode = 1
+
+[node name="BuildingDetails" type="RichTextLabel" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/BuildMenu/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 10
+text = "Hunt and gather animals and plants"
+
+[node name="Button" type="Button" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/BuildMenu/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 10
+text = "Build"
+
+[node name="x" type="Button" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/BuildMenu/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+text = "x"
+
+[node name="DistrictViewTop" type="ColorRect" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel"]
+layout_mode = 2
+color = Color(0.12591085, 0.12591085, 0.12591082, 1)
+script = ExtResource("7_fsjqe")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/DistrictViewTop"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_top = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/DistrictViewTop/MarginContainer"]
+layout_mode = 2
+
+[node name="DistrictLabel" type="Label" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/DistrictViewTop/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "WILD"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/DistrictViewTop/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/DistrictViewTop/MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "Resources:"
+
+[node name="Resources" type="RichTextLabel" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/DistrictViewTop/MarginContainer/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(500, 70)
+layout_mode = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/DistrictViewTop/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/DistrictViewTop/MarginContainer/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+text = "Flora: "
+
+[node name="Flora" type="RichTextLabel" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/DistrictViewTop/MarginContainer/VBoxContainer/HBoxContainer2"]
+custom_minimum_size = Vector2(500, 70)
+layout_mode = 2
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/DistrictViewTop/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/DistrictViewTop/MarginContainer/VBoxContainer/HBoxContainer3"]
+layout_mode = 2
+text = "Fauna: "
+
+[node name="Fauna" type="RichTextLabel" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/DistrictViewTop/MarginContainer/VBoxContainer/HBoxContainer3"]
+custom_minimum_size = Vector2(500, 70)
+layout_mode = 2
+
+[node name="Button2" type="Button" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/DistrictViewTop/MarginContainer"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+text = "X"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/DistrictViewTop/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 25
+alignment = 2
+
+[node name="Build" type="Button" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/DistrictViewTop/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+text = "Build"
+
+[node name="SurveyButton" type="Button" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/DistrictViewTop/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+theme = SubResource("Theme_wov7i")
+toggle_mode = true
+text = "Survey"
+
+[node name="FarmView" type="ColorRect" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel"]
+layout_mode = 2
+color = Color(0.099985994, 0.099985994, 0.099985994, 1)
+script = ExtResource("9_tnodt")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/FarmView"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/FarmView/VBoxContainer"]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+theme = SubResource("Theme_16ejo")
+
+[node name="Field1" type="Button" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/FarmView/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Fallow"
+
+[node name="Field2" type="Button" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/FarmView/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Fallow"
+
+[node name="Field3" type="Button" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/FarmView/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Fallow"
+
+[node name="Field4" type="Button" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/FarmView/VBoxContainer/HBoxContainer"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Fallow"
+
+[node name="Field5" type="Button" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/FarmView/VBoxContainer/HBoxContainer"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Fallow"
+
+[node name="Field6" type="Button" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/FarmView/VBoxContainer/HBoxContainer"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Fallow"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/FarmView/VBoxContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/FarmView/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/FarmView/VBoxContainer/HBoxContainer2/VBoxContainer"]
+layout_mode = 2
+text = "Production"
+
+[node name="Production" type="VBoxContainer" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/FarmView/VBoxContainer/HBoxContainer2/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/FarmView/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/FarmView/VBoxContainer/HBoxContainer2/VBoxContainer2"]
+layout_mode = 2
+text = "Upgrades"
+
+[node name="Extentions" type="VBoxContainer" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/FarmView/VBoxContainer/HBoxContainer2/VBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="WorkshopView" type="ColorRect" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel"]
+layout_mode = 2
+color = Color(0.1148968, 0.11489681, 0.1148968, 1)
+script = ExtResource("9_16ejo")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/WorkshopView"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/WorkshopView/VBoxContainer"]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+
+[node name="Field1" type="Button" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/WorkshopView/VBoxContainer/HBoxContainer2"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Fallow"
+
+[node name="Field2" type="Button" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/WorkshopView/VBoxContainer/HBoxContainer2"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Fallow"
+
+[node name="Field3" type="Button" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/WorkshopView/VBoxContainer/HBoxContainer2"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Fallow"
+
+[node name="Field4" type="Button" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/WorkshopView/VBoxContainer/HBoxContainer2"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Fallow"
+
+[node name="Field5" type="Button" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/WorkshopView/VBoxContainer/HBoxContainer2"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Fallow"
+
+[node name="Field6" type="Button" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/WorkshopView/VBoxContainer/HBoxContainer2"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Fallow"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/WorkshopView/VBoxContainer"]
+layout_mode = 2
+
+[node name="Production" type="VBoxContainer" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/WorkshopView/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/WorkshopView/VBoxContainer/HBoxContainer/Production"]
+layout_mode = 2
+text = "Production"
+
+[node name="Production" type="VBoxContainer" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/WorkshopView/VBoxContainer/HBoxContainer/Production"]
+layout_mode = 2
+
+[node name="Extentions" type="VBoxContainer" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/WorkshopView/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 10
+
+[node name="Label2" type="Label" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/WorkshopView/VBoxContainer/HBoxContainer/Extentions"]
+layout_mode = 2
+text = "Extentions"
+
+[node name="Extentions" type="VBoxContainer" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/WorkshopView/VBoxContainer/HBoxContainer/Extentions"]
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 3
+
+[node name="Button" type="Button" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/WorkshopView"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -30.5
+offset_top = -31.0
+offset_right = 30.5
+grow_horizontal = 2
+grow_vertical = 0
+text = "Return"
+
+[node name="TopBarContainer" type="MarginContainer" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 10
+
+[node name="TopBar" type="HBoxContainer" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopBarContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="Land" type="Button" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopBarContainer/TopBar"]
+layout_mode = 2
+text = "Land"
+
+[node name="People" type="Button" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopBarContainer/TopBar"]
+layout_mode = 2
+text = "People"
+
+[node name="BottomBarContainer" type="MarginContainer" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 10
+
+[node name="BottomBarLand" type="HBoxContainer" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/BottomBarContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="Districts" type="Button" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/BottomBarContainer/BottomBarLand"]
+layout_mode = 2
+text = "Districts"
+
+[node name="BotomBarPeople" type="HBoxContainer" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/BottomBarContainer"]
+visible = false
+layout_mode = 2
+alignment = 1
+
+[node name="Populus" type="Button" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/BottomBarContainer/BotomBarPeople"]
+layout_mode = 2
+text = "Populus"
+
+[node name="Individuals" type="Button" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/BottomBarContainer/BotomBarPeople"]
+layout_mode = 2
+text = "Individals"
+
+[node name="BottomPanel" type="MarginContainer" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 400)
+layout_mode = 2
+size_flags_vertical = 10
+
+[node name="DistrictView" type="ColorRect" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/BottomPanel"]
+layout_mode = 2
+color = Color(0.06469653, 0.06469653, 0.06469653, 1)
+script = ExtResource("4_hecc7")
+
+[node name="Grid" type="GridContainer" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/BottomPanel/DistrictView"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -315.0
+offset_top = -155.0
+offset_right = 315.0
+offset_bottom = 155.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+columns = 4
+
+[node name="DistrictButton" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/BottomPanel/DistrictView/Grid" instance=ExtResource("4_eiwly")]
+layout_mode = 2
+
+[node name="DistrictButton2" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/BottomPanel/DistrictView/Grid" instance=ExtResource("4_eiwly")]
+layout_mode = 2
+
+[node name="DistrictButton3" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/BottomPanel/DistrictView/Grid" instance=ExtResource("4_eiwly")]
+layout_mode = 2
+
+[node name="DistrictButton4" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/BottomPanel/DistrictView/Grid" instance=ExtResource("4_eiwly")]
+layout_mode = 2
+
+[node name="DistrictButton5" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/BottomPanel/DistrictView/Grid" instance=ExtResource("4_eiwly")]
+layout_mode = 2
+
+[node name="DistrictButton6" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/BottomPanel/DistrictView/Grid" instance=ExtResource("4_eiwly")]
+layout_mode = 2
+
+[node name="DistrictButton7" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/BottomPanel/DistrictView/Grid" instance=ExtResource("4_eiwly")]
+layout_mode = 2
+
+[node name="DistrictButton8" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/BottomPanel/DistrictView/Grid" instance=ExtResource("4_eiwly")]
+layout_mode = 2
+
+[node name="ProductionMenu" type="ColorRect" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/BottomPanel"]
+layout_mode = 2
+color = Color(0.12591085, 0.12591085, 0.12591082, 1)
+script = ExtResource("12_qnixg")
+
+[node name="VBox" type="VBoxContainer" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/BottomPanel/ProductionMenu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HuntFishForage" type="ColorRect" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/BottomPanel"]
+layout_mode = 2
+color = Color(0.15294118, 0.15294118, 0.15294118, 1)
+script = ExtResource("14_27a2r")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/BottomPanel/HuntFishForage"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/BottomPanel/HuntFishForage/MarginContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/BottomPanel/HuntFishForage/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 1
+text = "Known Species:"
+
+[node name="GridContainer" type="GridContainer" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/BottomPanel/HuntFishForage/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 300)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 20
+columns = 3
+
+[node name="Button" type="Button" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/BottomPanel/HuntFishForage/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+text = "X"
+
+[node name="ObtainMenu" type="ColorRect" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/BottomPanel"]
+visible = false
+layout_mode = 2
+color = Color(0.06053035, 0.06053035, 0.060530342, 1)
+script = ExtResource("14_tnodt")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/BottomPanel/ObtainMenu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/BottomPanel/ObtainMenu/MarginContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/BottomPanel/ObtainMenu/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+size_flags_vertical = 1
+text = "Known Species:"
+
+[node name="GridContainer" type="GridContainer" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/BottomPanel/ObtainMenu/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 300)
+layout_mode = 2
+size_flags_vertical = 3
+columns = 3
+
+[node name="Button" type="Button" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/BottomPanel/ObtainMenu/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+
+[node name="SeedSelector" type="ColorRect" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/BottomPanel"]
+layout_mode = 2
+color = Color(0.043039158, 0.04303915, 0.04303915, 1)
+script = ExtResource("16_2rmqj")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/BottomPanel/SeedSelector"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/BottomPanel/SeedSelector/MarginContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/BottomPanel/SeedSelector/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="GridContainer" type="GridContainer" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/BottomPanel/SeedSelector/MarginContainer/VBoxContainer"]
+layout_mode = 2
+columns = 4
+
+[node name="Button" type="Button" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/BottomPanel/SeedSelector/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+text = "X"
+
+[node name="ExtentionPanel" type="ColorRect" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/BottomPanel"]
+layout_mode = 2
+color = Color(0.021434637, 0.021434635, 0.021434633, 1)
+script = ExtResource("17_gyi22")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/BottomPanel/ExtentionPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/BottomPanel/ExtentionPanel/MarginContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/BottomPanel/ExtentionPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Available Extentions:"
+
+[node name="GridContainer" type="GridContainer" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/BottomPanel/ExtentionPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+columns = 4
+
+[node name="Button" type="Button" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/BottomPanel/ExtentionPanel/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+text = "X"
+
+[node name="PeopleMenu" type="ColorRect" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/BottomPanel"]
+layout_mode = 2
+color = Color(0.056291588, 0.056291603, 0.056291595, 1)
+script = ExtResource("18_4uel8")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/BottomPanel/PeopleMenu"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/BottomPanel/PeopleMenu/MarginContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/BottomPanel/PeopleMenu/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Friends:"
+
+[node name="Friends" type="HBoxContainer" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/BottomPanel/PeopleMenu/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/BottomPanel/PeopleMenu/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Foes:"
+
+[node name="Foes" type="HBoxContainer" parent="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/BottomPanel/PeopleMenu/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="SideX" type="Button" parent="CanvasLayer/SideMenu"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -18.0
+offset_bottom = 31.0
+grow_horizontal = 0
+text = "X"
+
+[node name="BottomMenu" type="ColorRect" parent="CanvasLayer"]
+custom_minimum_size = Vector2(0, 200)
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -450.0
+offset_right = -798.0
+grow_horizontal = 2
+grow_vertical = 0
+color = Color(0.11764706, 0.11764706, 0.11764706, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/BottomMenu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Stockpile" type="PanelContainer" parent="CanvasLayer/BottomMenu/MarginContainer"]
+layout_mode = 2
+script = ExtResource("6_4go2t")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/BottomMenu/MarginContainer/Stockpile"]
+layout_mode = 2
+theme = SubResource("Theme_27a2r")
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="CanvasLayer/BottomMenu/MarginContainer/Stockpile/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 300
+alignment = 1
+
+[node name="Label" type="Label" parent="CanvasLayer/BottomMenu/MarginContainer/Stockpile/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+text = "Granary"
+
+[node name="Label2" type="Label" parent="CanvasLayer/BottomMenu/MarginContainer/Stockpile/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+text = "Storeroom"
+
+[node name="Label3" type="Label" parent="CanvasLayer/BottomMenu/MarginContainer/Stockpile/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+text = "Animals"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/BottomMenu/MarginContainer/Stockpile/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="Granary" type="VBoxContainer" parent="CanvasLayer/BottomMenu/MarginContainer/Stockpile/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 2
+
+[node name="Storeroom" type="VBoxContainer" parent="CanvasLayer/BottomMenu/MarginContainer/Stockpile/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 6
+
+[node name="Animals" type="VBoxContainer" parent="CanvasLayer/BottomMenu/MarginContainer/Stockpile/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 10
+
+[node name="EndTurn" type="Button" parent="CanvasLayer"]
+custom_minimum_size = Vector2(100, 80)
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -100.0
+offset_top = -84.0
+offset_bottom = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+size_flags_horizontal = 8
+size_flags_vertical = 8
+text = "End Turn"
+
+[node name="OpeningScreen2" type="ColorRect" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_vkrn4")
+color = Color(0, 0, 0, 1)
+script = ExtResource("10_vjydb")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/OpeningScreen2"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -576.0
+offset_top = -324.0
+offset_right = 576.0
+offset_bottom = 324.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_top = 100
+theme_override_constants/margin_bottom = 200
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/OpeningScreen2/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="Label" type="Label" parent="CanvasLayer/OpeningScreen2/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Are these your people?"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="GridContainer" parent="CanvasLayer/OpeningScreen2/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+theme_override_constants/h_separation = 50
+theme_override_constants/v_separation = 50
+columns = 5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/OpeningScreen2/MarginContainer"]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Yes" type="Button" parent="CanvasLayer/OpeningScreen2/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+text = "Yes"
+
+[node name="No" type="Button" parent="CanvasLayer/OpeningScreen2/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+text = "No"
+
+[node name="OpeningScreen" type="ColorRect" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_vkrn4")
+color = Color(0, 0, 0, 1)
+script = ExtResource("7_vkrn4")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/OpeningScreen"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -576.0
+offset_top = -324.0
+offset_right = 576.0
+offset_bottom = 324.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_top = 100
+theme_override_constants/margin_bottom = 200
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/OpeningScreen/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Label" type="Label" parent="CanvasLayer/OpeningScreen/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "What are your beliefs?"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/OpeningScreen/MarginContainer/VBoxContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="CanvasLayer/OpeningScreen/MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "Pacifism    "
+
+[node name="Militancy" type="HSlider" parent="CanvasLayer/OpeningScreen/MarginContainer/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+min_value = -100.0
+
+[node name="Label2" type="Label" parent="CanvasLayer/OpeningScreen/MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "Militancy"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="CanvasLayer/OpeningScreen/MarginContainer/VBoxContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="Label2" type="Label" parent="CanvasLayer/OpeningScreen/MarginContainer/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+text = "Indivisualism"
+
+[node name="Individualism" type="HSlider" parent="CanvasLayer/OpeningScreen/MarginContainer/VBoxContainer/HBoxContainer2"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+min_value = -100.0
+
+[node name="Label" type="Label" parent="CanvasLayer/OpeningScreen/MarginContainer/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+text = "Collectivism"
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="CanvasLayer/OpeningScreen/MarginContainer/VBoxContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="Label2" type="Label" parent="CanvasLayer/OpeningScreen/MarginContainer/VBoxContainer/HBoxContainer3"]
+layout_mode = 2
+text = "Creativity   "
+
+[node name="Creativity" type="HSlider" parent="CanvasLayer/OpeningScreen/MarginContainer/VBoxContainer/HBoxContainer3"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+min_value = -100.0
+
+[node name="Label" type="Label" parent="CanvasLayer/OpeningScreen/MarginContainer/VBoxContainer/HBoxContainer3"]
+layout_mode = 2
+text = "Convention  "
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="CanvasLayer/OpeningScreen/MarginContainer/VBoxContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="CanvasLayer/OpeningScreen/MarginContainer/VBoxContainer/HBoxContainer4"]
+layout_mode = 2
+text = "Worldliness   "
+
+[node name="Piety" type="HSlider" parent="CanvasLayer/OpeningScreen/MarginContainer/VBoxContainer/HBoxContainer4"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+min_value = -100.0
+
+[node name="Label2" type="Label" parent="CanvasLayer/OpeningScreen/MarginContainer/VBoxContainer/HBoxContainer4"]
+layout_mode = 2
+text = "Piety          "
+
+[node name="Button" type="Button" parent="CanvasLayer/OpeningScreen/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+text = "Affirm Beliefs"
+
+[node name="EndTurnWindow" type="ColorRect" parent="CanvasLayer"]
+visible = false
+offset_right = 519.0
+offset_bottom = 407.0
+color = Color(0.103743516, 0.10374353, 0.103743516, 1)
+script = ExtResource("9_cjkqk")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/EndTurnWindow"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="EndTurnMessages" type="VBoxContainer" parent="CanvasLayer/EndTurnWindow/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+alignment = 1
+
+[node name="ContinueButton" type="Button" parent="CanvasLayer/EndTurnWindow/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+text = "Continue"
+
+[node name="Message" type="ColorRect" parent="CanvasLayer"]
+visible = false
+offset_left = 539.0
+offset_top = 847.0
+offset_right = 1040.0
+offset_bottom = 881.0
+color = Color(0.5931336, 0.59313357, 0.59313357, 1)
+script = ExtResource("15_vqlxe")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Message"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/Message/MarginContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/Message/MarginContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Not enough people to build"
+horizontal_alignment = 1
+
+[node name="Camera" type="Camera2D" parent="."]
+script = ExtResource("9_jnjuh")
+
+[connection signal="mouse_entered" from="CanvasLayer/SideMenu" to="." method="_on_side_menu_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/SideMenu" to="." method="_on_side_menu_mouse_exited"]
+[connection signal="pressed" from="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/BuildMenu/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/Button" to="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/BuildMenu" method="_on_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/BuildMenu/MarginContainer/x" to="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/BuildMenu" method="_on_x_pressed"]
+[connection signal="show_build_menu" from="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/DistrictViewTop" to="." method="_on_district_view_top_show_build_menu"]
+[connection signal="pressed" from="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/DistrictViewTop/MarginContainer/Button2" to="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/DistrictViewTop" method="_on_button_2_pressed"]
+[connection signal="pressed" from="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/DistrictViewTop/MarginContainer/HBoxContainer/Build" to="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/DistrictViewTop" method="_on_build_pressed"]
+[connection signal="toggled" from="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/DistrictViewTop/MarginContainer/HBoxContainer/SurveyButton" to="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/DistrictViewTop" method="_on_survey_button_toggled"]
+[connection signal="pressed" from="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/FarmView/VBoxContainer/HBoxContainer/Field1" to="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/FarmView" method="_on_field_1_pressed"]
+[connection signal="pressed" from="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/FarmView/VBoxContainer/HBoxContainer/Field2" to="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/FarmView" method="_on_field_2_pressed"]
+[connection signal="pressed" from="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/FarmView/VBoxContainer/HBoxContainer/Field3" to="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/FarmView" method="_on_field_3_pressed"]
+[connection signal="pressed" from="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/FarmView/VBoxContainer/HBoxContainer/Field4" to="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/FarmView" method="_on_field_4_pressed"]
+[connection signal="pressed" from="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/FarmView/VBoxContainer/HBoxContainer/Field5" to="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/FarmView" method="_on_field_5_pressed"]
+[connection signal="pressed" from="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/FarmView/VBoxContainer/HBoxContainer/Field6" to="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/FarmView" method="_on_field_6_pressed"]
+[connection signal="pressed" from="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/WorkshopView/VBoxContainer/HBoxContainer2/Field1" to="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/WorkshopView" method="_on_field_1_pressed"]
+[connection signal="pressed" from="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/WorkshopView/VBoxContainer/HBoxContainer2/Field2" to="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/WorkshopView" method="_on_field_2_pressed"]
+[connection signal="pressed" from="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/WorkshopView/VBoxContainer/HBoxContainer2/Field3" to="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/WorkshopView" method="_on_field_3_pressed"]
+[connection signal="pressed" from="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/WorkshopView/VBoxContainer/HBoxContainer2/Field4" to="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/WorkshopView" method="_on_field_4_pressed"]
+[connection signal="pressed" from="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/WorkshopView/VBoxContainer/HBoxContainer2/Field5" to="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/WorkshopView" method="_on_field_5_pressed"]
+[connection signal="pressed" from="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/WorkshopView/VBoxContainer/HBoxContainer2/Field6" to="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/WorkshopView" method="_on_field_6_pressed"]
+[connection signal="pressed" from="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/WorkshopView/Button" to="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/TopPanel/WorkshopView" method="_on_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/BottomPanel/HuntFishForage/MarginContainer/Button" to="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/BottomPanel/HuntFishForage" method="_on_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/BottomPanel/ObtainMenu/MarginContainer/Button" to="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/BottomPanel/ObtainMenu" method="_on_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/BottomPanel/SeedSelector/MarginContainer/Button" to="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/BottomPanel/SeedSelector" method="_on_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/BottomPanel/ExtentionPanel/MarginContainer/Button" to="CanvasLayer/SideMenu/MarginContainer/VBoxContainer/BottomPanel/ExtentionPanel" method="_on_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/SideMenu/SideX" to="." method="_on_side_x_pressed"]
+[connection signal="mouse_entered" from="CanvasLayer/BottomMenu" to="." method="_on_bottom_menu_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/BottomMenu" to="." method="_on_bottom_menu_mouse_exited"]
+[connection signal="pressed" from="CanvasLayer/EndTurn" to="." method="_on_end_turn_pressed"]
+[connection signal="pressed" from="CanvasLayer/OpeningScreen2/MarginContainer/HBoxContainer/Yes" to="CanvasLayer/OpeningScreen2" method="_on_yes_pressed"]
+[connection signal="pressed" from="CanvasLayer/OpeningScreen2/MarginContainer/HBoxContainer/No" to="CanvasLayer/OpeningScreen2" method="_on_no_pressed"]
+[connection signal="pressed" from="CanvasLayer/OpeningScreen/MarginContainer/Button" to="CanvasLayer/OpeningScreen" method="_on_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/EndTurnWindow/MarginContainer/ContinueButton" to="CanvasLayer/EndTurnWindow" method="_on_continue_button_pressed"]

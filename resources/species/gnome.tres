@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="Species" load_steps=4 format=3 uid="uid://dirdkgtfr3at8"]
+
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="1_y7m6v"]
+[ext_resource type="Resource" uid="uid://c4bymxbto0o6" path="res://resources/stuff/cursed_meat.tres" id="2_aw3hc"]
+[ext_resource type="Script" uid="uid://cql7qljr6m0eh" path="res://data/species.gd" id="2_pkys4"]
+
+[resource]
+script = ExtResource("2_pkys4")
+name = "Gnome"
+habitat = Array[int]([3])
+kill_produce = Dictionary[ExtResource("1_y7m6v"), float]({
+ExtResource("2_aw3hc"): 1.0
+})
+pop_factor = 400.0
+offense = 2.0
+defense = 2.0
+speed = 3.0
+domestic_difficulty = 10.0
+rarity = 20.0
+game = true
+metadata/_custom_type_script = "uid://cql7qljr6m0eh"

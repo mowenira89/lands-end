@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="Species" load_steps=4 format=3 uid="uid://fgy0fcmfh87g"]
+
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="1_tca5d"]
+[ext_resource type="Resource" uid="uid://baifj48rq5vsb" path="res://resources/stuff/luxury_meat.tres" id="2_tca5d"]
+[ext_resource type="Script" uid="uid://cql7qljr6m0eh" path="res://data/species.gd" id="3_7kms8"]
+
+[resource]
+script = ExtResource("3_7kms8")
+name = "Giant Tortoise"
+kind = 3
+diet = 2
+habitat = Array[int]([1, 2, 3])
+kill_produce = Dictionary[ExtResource("1_tca5d"), float]({
+ExtResource("2_tca5d"): 3.0
+})
+pop_factor = 300.0
+offense = 1.0
+defense = 10.0
+speed = 1.0
+domestic_difficulty = 2.0
+rarity = 5.0
+steed = true
+game = true
+metadata/_custom_type_script = "uid://cql7qljr6m0eh"

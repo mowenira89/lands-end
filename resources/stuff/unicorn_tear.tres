@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Stuff" load_steps=2 format=3 uid="uid://b16l0otm2f02b"]
+
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="1_g3rh4"]
+
+[resource]
+script = ExtResource("1_g3rh4")
+name = "Unicorn Tear"
+qualities = Dictionary[int, float]({
+7: 5.0
+})
+value = 100.0
+metadata/_custom_type_script = "uid://1guolnr2part"

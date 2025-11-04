@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="Building" load_steps=12 format=3 uid="uid://o86j680vnqwp"]
+
+[ext_resource type="Script" uid="uid://cql7qljr6m0eh" path="res://data/species.gd" id="1_50rky"]
+[ext_resource type="Script" uid="uid://dsmkj4ogocjsc" path="res://data/buff.gd" id="2_p3ygj"]
+[ext_resource type="Script" uid="uid://ccm2i36mug8s5" path="res://data/condition.gd" id="3_fbicg"]
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="4_4blym"]
+[ext_resource type="Resource" uid="uid://4dmfouv5lb7u" path="res://resources/stuff/cut_stone.tres" id="5_mlfts"]
+[ext_resource type="Resource" uid="uid://d0m4h2tsxvfuw" path="res://resources/stuff/rope.tres" id="6_sr4oa"]
+[ext_resource type="Script" uid="uid://c7267ldl7rrh7" path="res://data/district.gd" id="7_612ma"]
+[ext_resource type="Script" uid="uid://cydsc3td64w0o" path="res://data/building.gd" id="8_j8wp3"]
+[ext_resource type="Script" uid="uid://53v6nxik0p28" path="res://data/level_up_slate.gd" id="9_y3n8p"]
+[ext_resource type="Script" uid="uid://bgsfrx2iewkdg" path="res://data/recipe.gd" id="10_ktken"]
+[ext_resource type="Resource" uid="uid://bi7lgjeh6d42k" path="res://resources/buildings/pallisade.tres" id="11_p3ygj"]
+
+[resource]
+script = ExtResource("8_j8wp3")
+name = "Blacksmith"
+building_type = 2
+desc = "A place to turn ingots into metal goods."
+construction_cost = Dictionary[ExtResource("4_4blym"), int]({
+ExtResource("5_mlfts"): 20,
+ExtResource("6_sr4oa"): 5
+})
+construcion_staff = Dictionary[int, int]({
+3: 5
+})
+upgrade_buildings = Array[ExtResource("8_j8wp3")]([ExtResource("11_p3ygj")])
+metadata/_custom_type_script = "uid://cydsc3td64w0o"

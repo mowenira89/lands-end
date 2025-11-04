@@ -1,0 +1,76 @@
+[gd_scene load_steps=6 format=3 uid="uid://c87s04s8adqkp"]
+
+[ext_resource type="Script" uid="uid://dwotndquexqg5" path="res://menus/extention_slot.gd" id="1_pqd8j"]
+[ext_resource type="Texture2D" uid="uid://h00170kwy7kv" path="res://menus/district_view/frame.png" id="2_xkri1"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pqd8j"]
+bg_color = Color(0.24115604, 0.24115607, 0.24115595, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_41g44"]
+bg_color = Color(0.11858138, 0.11858139, 0.11858132, 1)
+
+[sub_resource type="Theme" id="Theme_xkri1"]
+Button/styles/normal = SubResource("StyleBoxFlat_pqd8j")
+Button/styles/pressed = SubResource("StyleBoxFlat_41g44")
+
+[node name="ExtentionSlot" type="Control"]
+custom_minimum_size = Vector2(75, 75)
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_pqd8j")
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_xkri1")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+
+[node name="ColorRect" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0.7529412)
+
+[node name="Label" type="Label" parent="ColorRect"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.0253638, 0.0253638, 0.025363795, 1)
+theme_override_font_sizes/font_size = 36
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Frame" type="TextureRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_xkri1")
+expand_mode = 1
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="gui_input" from="ColorRect" to="." method="_on_color_rect_gui_input"]

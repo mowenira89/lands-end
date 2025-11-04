@@ -1,0 +1,49 @@
+[gd_scene load_steps=3 format=3 uid="uid://3abq7lxjqiq2"]
+
+[ext_resource type="Script" uid="uid://cfywbdewaa3ba" path="res://menus/production/crafting_button.gd" id="1_86g6x"]
+
+[sub_resource type="Theme" id="Theme_86g6x"]
+Button/styles/focus = null
+Button/styles/hover = null
+Button/styles/pressed = null
+
+[node name="CraftingButton" type="ColorRect"]
+custom_minimum_size = Vector2(0, 50)
+color = Color(0.008202021, 0.008202026, 0.00820202, 1)
+script = ExtResource("1_86g6x")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="Name" type="Label" parent="MarginContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="Input" type="VBoxContainer" parent="MarginContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="Output" type="VBoxContainer" parent="MarginContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="Turns" type="Label" parent="MarginContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="Control" type="Button" parent="."]
+self_modulate = Color(1, 1, 1, 0.41960785)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -4.0
+offset_top = -4.0
+offset_right = 4.0
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_86g6x")
+
+[connection signal="gui_input" from="Control" to="." method="_on_control_gui_input"]

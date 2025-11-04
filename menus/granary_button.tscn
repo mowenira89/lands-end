@@ -1,0 +1,30 @@
+[gd_scene load_steps=2 format=3 uid="uid://c8gkdngoogmce"]
+
+[ext_resource type="Script" uid="uid://g1ffv6r3rphq" path="res://menus/granary_button.gd" id="1_4gfkl"]
+
+[node name="GranaryButton" type="Control"]
+custom_minimum_size = Vector2(200, 50)
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_4gfkl")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1.7026254e-06, 0.31029764, 0.08138374, 1)
+
+[node name="Label" type="Label" parent="ColorRect"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="gui_input" from="ColorRect" to="." method="_on_color_rect_gui_input"]

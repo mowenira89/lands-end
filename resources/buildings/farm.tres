@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="Building" load_steps=13 format=3 uid="uid://l7viih7psvpj"]
+
+[ext_resource type="Script" uid="uid://dsmkj4ogocjsc" path="res://data/buff.gd" id="1_aset7"]
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="2_u4d27"]
+[ext_resource type="Resource" uid="uid://ci7xc07dpcpek" path="res://resources/stuff/wood.tres" id="3_eu05a"]
+[ext_resource type="Script" uid="uid://ccm2i36mug8s5" path="res://data/condition.gd" id="3_g4rwf"]
+[ext_resource type="Script" uid="uid://c7267ldl7rrh7" path="res://data/district.gd" id="4_g4rwf"]
+[ext_resource type="Script" uid="uid://udxko1qri2sm" path="res://data/conditions/building_terrain_condition.gd" id="4_gfbh3"]
+[ext_resource type="Script" uid="uid://cql7qljr6m0eh" path="res://data/species.gd" id="5_u4d27"]
+[ext_resource type="Script" uid="uid://53v6nxik0p28" path="res://data/level_up_slate.gd" id="6_1dkgv"]
+[ext_resource type="Script" uid="uid://bgsfrx2iewkdg" path="res://data/recipe.gd" id="7_6r2l6"]
+[ext_resource type="Script" uid="uid://cydsc3td64w0o" path="res://data/building.gd" id="8_d8dxl"]
+[ext_resource type="Texture2D" uid="uid://bs5wnfc570sju" path="res://images/buildings/farm.png" id="9_g4rwf"]
+
+[sub_resource type="Resource" id="Resource_1dkgv"]
+script = ExtResource("4_gfbh3")
+allowed_terrain = Array[int]([0])
+metadata/_custom_type_script = "uid://udxko1qri2sm"
+
+[resource]
+script = ExtResource("8_d8dxl")
+image = ExtResource("9_g4rwf")
+name = "Farm"
+building_type = 1
+desc = "Grow crops and livestock. May only be built on Field terrain."
+construction_cost = Dictionary[ExtResource("2_u4d27"), int]({
+ExtResource("3_eu05a"): 20
+})
+construcion_staff = Dictionary[int, int]({
+3: 20
+})
+turns_to_build = 3
+staff = Dictionary[int, int]({
+3: 10
+})
+production_slots = 1
+district_needs = 1
+district_limit = 1
+district_type = 2
+build_conditions = Array[ExtResource("3_g4rwf")]([SubResource("Resource_1dkgv")])
+metadata/_custom_type_script = "uid://cydsc3td64w0o"

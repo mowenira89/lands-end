@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Stuff" load_steps=3 format=3 uid="uid://btc3obyjrdqgl"]
+
+[ext_resource type="Script" uid="uid://sv35y3uxi1d4" path="res://data/research.gd" id="1_oiihd"]
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="2_3mnt8"]
+
+[resource]
+script = ExtResource("2_3mnt8")
+name = "Bean"
+qualities = Dictionary[int, float]({
+0: 1.0,
+6: 60.0
+})
+vitamins = Array[int]([1, 4, 5])
+value = 1.0
+mineable_from = Array[int]([0, 4])
+metadata/_custom_type_script = "uid://1guolnr2part"

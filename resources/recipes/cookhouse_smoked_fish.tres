@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="Recipe" load_steps=5 format=3 uid="uid://b5hn5fwk1beu8"]
+
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="1_28802"]
+[ext_resource type="Resource" uid="uid://djslfx6qogxxu" path="res://resources/stuff/fish.tres" id="2_mi1cu"]
+[ext_resource type="Resource" uid="uid://c77o2xj227of1" path="res://resources/stuff/smoked_fish.tres" id="3_4hatg"]
+[ext_resource type="Script" uid="uid://bgsfrx2iewkdg" path="res://data/recipe.gd" id="4_obqg1"]
+
+[resource]
+script = ExtResource("4_obqg1")
+name = "Smoked Fish"
+recipe_id = "fishery_smoked_fish"
+input = Dictionary[ExtResource("1_28802"), int]({
+ExtResource("2_mi1cu"): 1
+})
+output = Dictionary[ExtResource("1_28802"), int]({
+ExtResource("3_4hatg"): 2
+})
+unlocked = true
+metadata/_custom_type_script = "uid://bgsfrx2iewkdg"

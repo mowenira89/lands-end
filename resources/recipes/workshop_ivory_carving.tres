@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="Recipe" load_steps=5 format=3 uid="uid://r64pv4toupal"]
+
+[ext_resource type="Script" uid="uid://1guolnr2part" path="res://data/stuff.gd" id="1_084u2"]
+[ext_resource type="Resource" uid="uid://cqc01pydl3n4w" path="res://resources/stuff/ivory.tres" id="2_u158d"]
+[ext_resource type="Resource" uid="uid://ch77i1g42ou63" path="res://resources/stuff/ivory_carving.tres" id="3_ytkqw"]
+[ext_resource type="Script" uid="uid://bgsfrx2iewkdg" path="res://data/recipe.gd" id="4_fvmhk"]
+
+[resource]
+script = ExtResource("4_fvmhk")
+name = "Ivory Carving"
+recipe_id = "workshop_ivory_carving"
+input = Dictionary[ExtResource("1_084u2"), int]({
+ExtResource("2_u158d"): 1
+})
+output = Dictionary[ExtResource("1_084u2"), int]({
+ExtResource("3_ytkqw"): 1
+})
+unlocked = true
+exp_to = Array[String](["Artist's Studio"])
+metadata/_custom_type_script = "uid://bgsfrx2iewkdg"

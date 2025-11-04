@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Research" load_steps=6 format=3 uid="uid://b282cf0ntiw4j"]
+
+[ext_resource type="Script" uid="uid://cyp0jn8aqx8c3" path="res://data/events/effect.gd" id="1_bc2yo"]
+[ext_resource type="Script" uid="uid://sv35y3uxi1d4" path="res://data/research.gd" id="2_4clva"]
+[ext_resource type="Script" uid="uid://cydsc3td64w0o" path="res://data/building.gd" id="3_f6y61"]
+[ext_resource type="Resource" uid="uid://bj1sf65nj1ls4" path="res://resources/buildings/windmill.tres" id="4_sfqng"]
+[ext_resource type="Script" uid="uid://bgsfrx2iewkdg" path="res://data/recipe.gd" id="5_avv5p"]
+
+[resource]
+script = ExtResource("2_4clva")
+name = "Windmill"
+CLASS = 3
+unlocked_buildings = Array[ExtResource("3_f6y61")]([ExtResource("4_sfqng")])
+exp_to_unlock = 60.0
+difficulty = 85.0
+message = "Your followers have learned how to build a windmill!"
+metadata/_custom_type_script = "uid://sv35y3uxi1d4"
